@@ -1468,17 +1468,20 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
 .mobile-dock { display: none; }
 
 @media (max-width: 960px) {
-  .hero-grid, .about-grid, .skills-grid, .projects-grid, .work-lab-grid, .waffle-wrap, .deck-grid, .feedback-layout, .contact-hero-row, .certs-deck {
+  .about-grid, .skills-grid, .projects-grid, .work-lab-grid, .waffle-wrap, .deck-grid, .feedback-layout, .contact-hero-row, .certs-deck {
     grid-template-columns: 1fr;
   }
+  .project-card.span-2 { grid-column: span 1; }
+  .about-cols { grid-template-columns: 1fr; }
+  .nav-links, .nav-clock, .layout-switch { display: none; }
+}
+@media (max-width: 760px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 0; }
   .hero-portrait {
     order: -1;
     height: min(54vh, 520px);
     margin: -44px auto 12px;
   }
-  .project-card.span-2 { grid-column: span 1; }
-  .about-cols { grid-template-columns: 1fr; }
-  .nav-links, .nav-clock, .layout-switch { display: none; }
 }
 @media (max-width: 640px) {
   .hero-portrait { height: min(46vh, 400px); }
