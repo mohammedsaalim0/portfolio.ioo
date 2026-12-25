@@ -1,0 +1,800 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ profile.name }} · Software Engineer Portfolio</title>
+  <meta name="description" content="{{ profile.tagline }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=14" />
+</head>
+<body class="booting" data-layout="grid" data-theme="light">
+  <!-- Two-second portfolio startup transition -->
+  <div id="boot-splash" class="boot-splash" aria-live="polite" aria-label="Loading portfolio">
+    <div class="boot-layout">
+      <div class="boot-topline">
+        <span class="boot-monogram">MS.</span>
+        <span>SOFTWARE ENGINEER <i>·</i> TUMAKURU, INDIA</span>
+        <span class="boot-edition">PORTFOLIO / 2026</span>
+      </div>
+      <div class="boot-hero">
+        <div class="boot-copy">
+          <div class="boot-kicker"><span></span> AVAILABLE FOR WHAT’S NEXT</div>
+          <h2 class="boot-name"><span>MOHAMMED</span><span>SALIM<span class="boot-period">.</span></span></h2>
+          <div class="boot-bottomline">
+            <p>Building Django, IoT &amp; real-time systems<br />that feel alive.</p>
+            <div class="boot-stat"><strong>7</strong><span>LPA<br />KPMG GLOBAL</span></div>
+          </div>
+        </div>
+        <div class="boot-art" aria-hidden="true">
+          <div class="boot-paper-stack">
+            <span class="boot-paper boot-paper-back"></span>
+            <span class="boot-paper boot-paper-middle"></span>
+            <div class="boot-paper boot-paper-front">
+              <span class="boot-paper-fold"></span>
+              <span class="boot-paper-kicker">FIELD NOTES / 001</span>
+              <strong>MS.</strong>
+              <span class="boot-paper-foot">BUILD · SHIP · REPEAT</span>
+            </div>
+            <span class="boot-paper-tape"></span>
+            <span class="boot-paper-seal">7<br /><small>LPA</small></span>
+          </div>
+          <div class="boot-art-caption"><span>01 / 08</span> FOLDED FROM IDEAS</div>
+        </div>
+      </div>
+      <div class="boot-progress-row"><span>LOADING PORTFOLIO</span><span id="boot-pct">000%</span></div>
+      <div class="boot-track"><div id="boot-fill" class="boot-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Custom Reticle Cursor & Black-Hole Theme Vortex -->
+  <div id="c-reticle" class="c-reticle" aria-hidden="true">
+    <svg class="c-reticle-svg" viewBox="0 0 24 24" fill="none">
+      <path d="M2 8V2H8M16 2H22V8M22 16V22H16M8 22H2V16" stroke="#FA7D0B" stroke-width="2" />
+      <circle cx="12" cy="12" r="1.5" fill="#FA7D0B" />
+    </svg>
+    <span id="c-reticle-label" class="c-reticle-label"></span>
+  </div>
+  <canvas id="blackhole-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Editorial Navbar -->
+  <header class="nav">
+    <div id="nav-progress" class="nav-progress"></div>
+    <div class="nav-inner">
+      <a href="#top" class="brand" data-cursor="TOP">
+        <span class="brand-badge">MS.</span>
+        <span>MOHAMMED SAALIM</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">01 ABOUT</a>
+        <a href="#skills">02 STACK</a>
+        <a href="#projects">03 WORK</a>
+        <a href="#interactive-deck">04 METRICS</a>
+        <a href="#journey">05 JOURNEY</a>
+        <a href="#memories">06 MEMORIES</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="nav-clock" class="nav-clock">TUMAKURU IST</span>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle" data-cursor="THEME">
+          <span class="theme-dot"></span>
+          <span id="theme-label">LIGHT // PAPER</span>
+        </button>
+        <div class="layout-switch" title="Screen Layout Mode">
+          <button type="button" class="layout-btn active" data-set-layout="grid">Grid</button>
+          <button type="button" class="layout-btn" data-set-layout="stream">Stream</button>
+        </div>
+        <a href="{{ profile.links.resume }}" target="_blank" rel="noopener" class="btn btn-sm" data-cursor="PDF">Resume</a>
+        <a href="#contact" class="btn btn-orange btn-sm torn-btn" data-cursor="HIRE">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main id="top">
+    <section class="hero-section has-paper-field">
+      <canvas class="paper-field-canvas" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-meta-row">
+              <span class="status-badge">
+                <span class="status-dot"></span>
+                KPMG GLOBAL (KGS) · STIPEND + 7 LPA (5+2)
+              </span>
+              <span>TUMAKURU, KARNATAKA, INDIA</span>
+            </div>
+
+            <h1 class="hero-title">Mohammed Saalim</h1>
+            <p class="hero-lead">
+              Software engineer who builds Django, IoT &amp; real-time web that feel
+              <span class="pill-alive">alive.</span>
+            </p>
+
+            <!-- Rolling Mathematical Script Stack + CSE ENGINEER -->
+            <div class="math-script-box" aria-label="Core stack in Mathematical Script: Python, C++, Django, OS, CN, DBMS, SQL">
+              <div class="math-script-marquee">
+                <div class="math-script-track">
+                  <span>𝓟𝔂𝓽𝓱𝓸𝓷 &nbsp;&middot;&nbsp; 𝓒++ &nbsp;&middot;&nbsp; 𝓓𝓳𝓪𝓷𝓰𝓸 &nbsp;&middot;&nbsp; 𝓞𝓢 &nbsp;&middot;&nbsp; 𝓒𝓝 &nbsp;&middot;&nbsp; 𝓓𝓑𝓜𝓢 &nbsp;&middot;&nbsp; 𝓢𝓠𝓛 &nbsp;&middot;&nbsp;&nbsp;</span>
+                  <span aria-hidden="true">𝓟𝔂𝓽𝓱𝓸𝓷 &nbsp;&middot;&nbsp; 𝓒++ &nbsp;&middot;&nbsp; 𝓓𝓳𝓪𝓷𝓰𝓸 &nbsp;&middot;&nbsp; 𝓞𝓢 &nbsp;&middot;&nbsp; 𝓒𝓝 &nbsp;&middot;&nbsp; 𝓓𝓑𝓜𝓢 &nbsp;&middot;&nbsp; 𝓢𝓠𝓛 &nbsp;&middot;&nbsp;&nbsp;</span>
+                </div>
+              </div>
+              <div class="cse-engineer-row">
+                <span class="cse-badge torn-btn">CSE ENGINEER</span>
+                <span id="typing-role" class="hero-type">Incoming KGS Engineer · 7 LPA</span>
+              </div>
+            </div>
+
+            <p class="hero-desc">
+              Final-year CSE student at <strong>{{ profile.college }}</strong>.
+              Cracked placement at <strong>Besant Technologies</strong> in 3rd year (6th semester) and
+              cleared a stipend internship + <strong>7 LPA</strong> offer at <strong>KPMG Global Services (KGS)</strong>.
+              2× Hackathon Champion (Technodia &amp; Thinkathon) across 5+ competitive builds.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-orange torn-btn" data-cursor="WORK">View Selected Work →</a>
+              <button type="button" class="btn" data-copy-email="{{ profile.email }}" data-cursor="COPY">Copy Email</button>
+              <button type="button" class="btn btn-ink" data-open-voice-call data-cursor="CALL AI">Web AI Voice Call</button>
+              <a href="{{ profile.links.certifications }}" target="_blank" rel="noopener" class="btn">Certifications</a>
+            </div>
+
+            <div class="kpi-strip">
+              {% for stat in stats %}
+              <div class="kpi-cell">
+                <div class="kpi-val">{{ stat.value }}</div>
+                <div class="kpi-label">{{ stat.label }}</div>
+              </div>
+              {% endfor %}
+            </div>
+
+            <div class="scroll-cue">Scroll to explore · 01 About → 06 Contact ↓</div>
+          </div>
+
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // ABOUT ME (INVERTED CHARCOAL) -->
+    <section id="about" class="section-pad inv has-paper-field">
+      <canvas class="paper-field-canvas" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="section-heading-row">
+          <div>
+            <span class="section-eyebrow">01 // ABOUT ME</span>
+            <h2 class="section-heading">Engineering Systems That Ship</h2>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-inv-muted);">SSIT CSE · FINAL YEAR</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-big-num">01</div>
+          <div>
+            <p id="about-scrub" class="about-scrub-text">
+              I am Mohammed Saalim, finishing my Computer Science Engineering journey at Sri Siddharth Institute of Technologies.
+              After cracking my first placement at Besant Technologies in third year sixth semester, I secured a stipend internship and
+              7 LPA package at KPMG Global Services (KGS) — while winning Technodia &amp; Thinkathon and shipping encrypted 2FA, WebRTC collaboration, and ESP32 IoT telemetry platforms.
+            </p>
+            <div class="about-cols">
+              <div class="about-col">
+                <h4>Education</h4>
+                <p>Final Year (Completed 3 Years) at {{ profile.college }}. Core strength in Computer Networks, Operating Systems, SQL &amp; C++.</p>
+              </div>
+              <div class="about-col">
+                <h4>Placements &amp; Wins</h4>
+                <p>KPMG Global Services (5+2 = 7 LPA + Stipend), Besant Technologies (6th Sem), and 2× 1st-place hackathon titles across 5+ events.</p>
+              </div>
+              <div class="about-col">
+                <h4>Engineering Focus</h4>
+                <p>High-reliability Django &amp; Node.js backends, low-latency WebRTC / LiveKit workspaces, MQTT IoT sensors, and applied AI interfaces.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // CORE CAPABILITIES (PAPER + ACCORDION PIPELINES + SKILL TELEMETRY) -->
+    <section id="skills" class="section-pad has-paper-field">
+      <canvas class="paper-field-canvas" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="section-heading-row">
+          <div>
+            <span class="section-eyebrow">02 // CORE CAPABILITIES</span>
+            <h2 class="section-heading">What I Bring To The Table</h2>
+          </div>
+          <p style="margin:0;font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);max-width:46ch;">
+            HTML, CSS, JavaScript, Django, Node.js, C++, MySQL, SQL, NoSQL, Computer Networks, Operating Systems &amp; ESP32 IoT.
+          </p>
+        </div>
+
+        <div class="cap-list">
+          <div class="cap-row open">
+            <button type="button" class="cap-trigger">
+              <span class="cap-num">01</span>
+              <span class="cap-name">Full-Stack Web, Django &amp; Node.js</span>
+              <span class="cap-arrow">+</span>
+            </button>
+            <div class="cap-body">
+              <p style="margin:0 0 10px;color:var(--text-muted);">Production multi-module Django apps (LifeOS, KeySpace, AgroSense) paired with REST APIs, auth flows, and responsive JavaScript interfaces.</p>
+              <div class="cap-pipeline">
+                <span class="pipe-node">HTML/CSS/JS</span><span>→</span>
+                <span class="pipe-node">DJANGO / NODE</span><span>→</span>
+                <span class="pipe-node">MYSQL / NOSQL</span><span>→</span>
+                <span class="pipe-node hot">LIVE PRODUCTION</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-row">
+            <button type="button" class="cap-trigger">
+              <span class="cap-num">02</span>
+              <span class="cap-name">IoT, ESP32, MQTT &amp; Embedded Systems</span>
+              <span class="cap-arrow">+</span>
+            </button>
+            <div class="cap-body">
+              <p style="margin:0 0 10px;color:var(--text-muted);">NPTEL-certified IoT architect building real-time sensor telemetry, automated smart irrigation, and 360° AEGIS surveillance radar streams.</p>
+              <div class="cap-pipeline">
+                <span class="pipe-node">ESP32 SENSORS</span><span>→</span>
+                <span class="pipe-node">MQTT BROKER</span><span>→</span>
+                <span class="pipe-node">PYTHON ENGINE</span><span>→</span>
+                <span class="pipe-node hot">360° RADAR HUD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-row">
+            <button type="button" class="cap-trigger">
+              <span class="cap-num">03</span>
+              <span class="cap-name">Real-Time WebRTC &amp; Client-Side Crypto</span>
+              <span class="cap-arrow">+</span>
+            </button>
+            <div class="cap-body">
+              <p style="margin:0 0 10px;color:var(--text-muted);">Zero-server-trust AES-256-GCM encrypted OTP storage (Saalim Auth) and WebSockets + LiveKit audio/video collaboration rooms (KeySpace).</p>
+              <div class="cap-pipeline">
+                <span class="pipe-node">QR KEY / OTP</span><span>→</span>
+                <span class="pipe-node">AES-256-GCM / WEBRTC</span><span>→</span>
+                <span class="pipe-node hot">OFFLINE PWA / LIVEKIT</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-row">
+            <button type="button" class="cap-trigger">
+              <span class="cap-num">04</span>
+              <span class="cap-name">Core CS, C++, Networks &amp; Databases</span>
+              <span class="cap-arrow">+</span>
+            </button>
+            <div class="cap-body">
+              <p style="margin:0 0 10px;color:var(--text-muted);">Spiders Academy C++ mastery backed by Computer Networks, Operating Systems, MySQL relational modeling, and NoSQL document stores.</p>
+              <div class="cap-pipeline">
+                <span class="pipe-node">C++ / DSA</span><span>→</span>
+                <span class="pipe-node">OS &amp; NETWORKS</span><span>→</span>
+                <span class="pipe-node hot">SQL &amp; NOSQL ENGINE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          {% for group in skill_groups %}
+          <article class="skill-card reveal">
+            <h3>
+              <span>{{ group.name }}</span>
+              <span style="color:var(--accent);">0{{ forloop.counter }}</span>
+            </h3>
+            {% for item in group.items %}
+            <div class="skill-row">
+              <div class="skill-label">
+                <span>{{ item.name }}</span>
+                <span style="font-family:var(--font-mono);">{{ item.level }}%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" data-level="{{ item.level }}"></div>
+              </div>
+            </div>
+            {% endfor %}
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // SELECTED WORK (TORN CHARCOAL BLOCK + INTERACTIVE LAB PREVIEWS) -->
+    <section id="projects" class="section-pad inv torn-sheet has-paper-field">
+      <canvas class="paper-field-canvas" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="section-heading-row">
+          <div>
+            <span class="section-eyebrow">03 // CASE STUDIES</span>
+            <h2 class="section-heading">Selected Work (5 Live Systems)</h2>
+          </div>
+          <div class="filter-row">
+            <button type="button" class="filter-pill active" data-project-filter="all">All (5)</button>
+            <button type="button" class="filter-pill" data-project-filter="Security">Security</button>
+            <button type="button" class="filter-pill" data-project-filter="Full-Stack">Full-Stack</button>
+            <button type="button" class="filter-pill" data-project-filter="IoT">IoT</button>
+            <button type="button" class="filter-pill" data-project-filter="Real-Time">WebRTC</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          {% for p in projects %}
+          <article class="project-card {% if forloop.last %}span-2{% endif %}" data-category="{{ p.category }}">
+            <div>
+              <div class="project-top">
+                <span>PROJECT {{ p.number }}</span>
+                <span>{{ p.category }}</span>
+              </div>
+              <h3>{{ p.name }}</h3>
+              <div class="project-sub">{{ p.subtitle }}</div>
+              <p class="project-desc">{{ p.description }}</p>
+              <ul class="project-highlights">
+                {% for h in p.highlights %}
+                <li>{{ h }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="tech-tags">
+                {% for t in p.tech %}
+                <span class="tech-tag">{{ t }}</span>
+                {% endfor %}
+              </div>
+              <div class="project-actions">
+                <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-inv-muted);">{{ p.domain }}</span>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-sm" style="border-color:rgba(244,241,234,0.35);color:#f4f1ea;" data-ai-prompt="Tell me about {{ p.name }}">Ask AI</button>
+                  <a href="{{ p.url }}" target="_blank" rel="noopener" class="btn btn-orange btn-sm torn-btn" data-cursor="OPEN">Visit Live ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <!-- Live Interactive Engineering Previews (Inspired by Daksh Selected Work Lab) -->
+        <div class="work-lab-grid">
+          <div class="lab-box">
+            <div class="lab-head">
+              <span>AEGIS + AGROSENSE // LIVE RADAR &amp; SENSOR SIMULATOR</span>
+              <span id="radar-mode-label">NOMINAL</span>
+            </div>
+            <canvas id="aegis-radar-canvas" aria-label="Interactive AEGIS Radar Simulator"></canvas>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);" data-radar-mode="nominal">Normal Sweep</button>
+              <button type="button" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);" data-radar-mode="intrusion">Intrusion Alert</button>
+              <button type="button" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);" data-radar-mode="soil">Moisture Sync</button>
+            </div>
+          </div>
+
+          <div class="lab-box">
+            <div class="lab-head">
+              <span>SAALIM AUTH + KEYSPACE // LIVE TOKEN &amp; ROOM QUEUE</span>
+              <span>AES-256-GCM</span>
+            </div>
+            <div id="ds-stage" class="ds-stage" aria-live="polite"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="ds-push-btn" class="btn btn-orange btn-sm">+ Generate Token</button>
+              <button type="button" id="ds-pop-btn" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">- Pop Room</button>
+              <button type="button" id="ds-seal-btn" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">Encrypt / Hash</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // ENGINEERING TELEMETRY WAFFLE + BUILT-IN GAME & TERMINAL -->
+    <section id="interactive-deck" class="section-pad has-paper-field">
+      <canvas class="paper-field-canvas" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="section-heading-row">
+          <div>
+            <span class="section-eyebrow">04 // TELEMETRY, ARCADE &amp; SHELL</span>
+            <h2 class="section-heading">Verified Metrics, Game &amp; Terminal</h2>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">LIVE DJANGO + OLED CANVAS</span>
+        </div>
+
+        <!-- Scroll-Animated Milestone Waffle Grid -->
+        <div id="waffle-section" class="waffle-wrap">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);text-transform:uppercase;">VERIFIED ENGINEERING MODULES</div>
+            <div id="waffle-count" class="waffle-num">0</div>
+            <p style="margin:8px 0 0;font-size:0.86rem;color:var(--text-muted);">
+              5 Live Apps · 27 Documented Memories · 7 LPA KGS Offer · 2× Hackathon Titles · 4 Verified Certifications
+            </p>
+          </div>
+          <div>
+            <div id="waffle-grid" class="waffle-grid" aria-label="Engineering milestone tiles"></div>
+            <div style="display:flex;gap:14px;margin-top:10px;font-family:var(--font-mono);font-size:0.68rem;">
+              <span>■ Core Apps &amp; Placements</span>
+              <span style="color:var(--accent);">■ Hackathon Wins &amp; IoT</span>
+              <span style="color:var(--text-muted);">■ Verified Certs &amp; Memories</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-grid">
+          <div class="panel-box">
+            <div class="panel-bar">
+              <div class="window-dots">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <strong style="margin-left:8px;font-size:0.9rem;">AEGIS Cyber Defender</strong>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input id="game-player-name" class="input" style="padding:5px 8px;width:105px;font-size:0.76rem;font-family:var(--font-mono);" value="PLAYER_1" maxlength="16" aria-label="Player callsign" />
+                <button type="button" id="game-mute-btn" class="btn btn-sm">SFX: ON</button>
+              </div>
+            </div>
+
+            <div class="game-hud">
+              <span>SCORE: <strong id="game-score">0</strong></span>
+              <span>WAVE: <strong id="game-wave">1</strong></span>
+              <span>SHIELDS: <strong id="game-shield">♥♥♥</strong></span>
+              <span>WASD / Arrows / Touch</span>
+            </div>
+
+            <div class="game-canvas-wrap">
+              <canvas id="cyber-game"></canvas>
+              <div id="game-overlay" class="game-overlay">
+                <h3 id="game-overlay-title" style="margin:0;font-size:1.25rem;font-family:var(--font-display);letter-spacing:0.03em;">AEGIS CYBER DEFENDER</h3>
+                <p id="game-overlay-sub" style="margin:0;color:#a1a1aa;font-size:0.84rem;max-width:340px;">
+                  Defend the core from incoming threat packets. Collect AES shields &amp; MQTT overdrive.
+                </p>
+                <button type="button" id="game-start-btn" class="btn btn-orange btn-sm">Start Game</button>
+              </div>
+            </div>
+
+            <div class="mobile-pad">
+              <span></span><button type="button" class="pad-btn" data-pad="up">▲</button><span></span>
+              <button type="button" class="pad-btn" data-pad="left">◀</button>
+              <button type="button" class="pad-btn" data-pad="down">▼</button>
+              <button type="button" class="pad-btn" data-pad="right">▶</button>
+            </div>
+
+            <div id="game-leaderboard" class="leaderboard-strip"></div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-bar">
+              <div class="window-dots">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <strong style="margin-left:8px;font-size:0.88rem;font-family:var(--font-mono);">salim@ssit-kgs: ~</strong>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">TAB AUTOCOMPLETE</span>
+            </div>
+
+            <div id="terminal-screen" class="terminal-screen" aria-live="polite"></div>
+
+            <div class="term-chips">
+              <button type="button" class="term-chip" data-term-cmd="help">help</button>
+              <button type="button" class="term-chip" data-term-cmd="neofetch">neofetch</button>
+              <button type="button" class="term-chip" data-term-cmd="projects">projects</button>
+              <button type="button" class="term-chip" data-term-cmd="zine">zine</button>
+              <button type="button" class="term-chip" data-term-cmd="theme">theme</button>
+              <button type="button" class="term-chip" data-term-cmd="ai Tell me about KGS offer">ai KGS?</button>
+              <button type="button" class="term-chip" data-term-cmd="call">call</button>
+            </div>
+
+            <div class="term-input-row">
+              <span class="term-prompt" style="font-family:var(--font-mono);font-size:0.82rem;">$</span>
+              <input id="terminal-input" type="text" placeholder="Type `help`, `projects`, `zine`, `theme`, `ai ...`, `call`..." autocomplete="off" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // TIMELINE, CERTIFICATIONS, MEMORIES & FEEDBACK -->
+    <section id="journey" class="section-pad has-paper-field">
+      <canvas class="paper-field-canvas" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="section-heading-row">
+          <div>
+            <span class="section-eyebrow">05 // TIMELINE &amp; RECOGNITION</span>
+            <h2 class="section-heading">Education, Placements &amp; Wins</h2>
+          </div>
+          <a href="{{ profile.links.certifications }}" target="_blank" rel="noopener" class="btn btn-sm">
+            Certificates Portal ↗
+          </a>
+        </div>
+
+        <div id="timeline-shell" class="timeline-shell">
+          <div class="timeline-track"><div id="timeline-fill" class="timeline-fill"></div></div>
+          {% for item in timeline %}
+          <article class="timeline-entry">
+            <div class="tl-top">
+              <span>{{ item.period }}</span>
+              <span class="tl-badge">{{ item.badge }}</span>
+            </div>
+            <h3>{{ item.title }}</h3>
+            <div class="tl-sub">{{ item.subtitle }}</div>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">{{ item.detail }}</p>
+          </article>
+          {% endfor %}
+        </div>
+
+        <h3 style="font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin:0;">CERTIFICATIONS &amp; VERIFIED WINS</h3>
+        <div class="certs-deck">
+          {% for cert in certifications %}
+          <a href="{{ cert.url }}" target="_blank" rel="noopener" class="cert-torn-card torn-sheet" data-cursor="VERIFY">
+            <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent);">{{ cert.tag }}</span>
+            <h4>{{ cert.title }}</h4>
+            <small>{{ cert.issuer }} · OPEN ↗</small>
+          </a>
+          {% endfor %}
+        </div>
+
+        <!-- Memories Gallery -->
+        <div id="memories" style="margin-top:46px;">
+          <div class="section-heading-row">
+            <div>
+              <span class="section-eyebrow">06 // VISUAL JOURNAL</span>
+              <h2 class="section-heading">Memories ({{ memories|length }} Photos)</h2>
+            </div>
+            <div class="filter-row">
+              <button type="button" class="filter-pill active" data-memory-filter="all">All ({{ memories|length }})</button>
+              <button type="button" class="filter-pill" data-memory-filter="squad">Squad</button>
+              <button type="button" class="filter-pill" data-memory-filter="coast">Coast</button>
+              <button type="button" class="filter-pill" data-memory-filter="sunset">Sunsets</button>
+              <button type="button" class="filter-pill" data-memory-filter="fort">Fort</button>
+              <button type="button" class="filter-pill" data-memory-filter="journey">Journey</button>
+            </div>
+          </div>
+
+          <div class="memories-grid">
+            {% for mem in memories %}
+            <figure class="memory-card" data-memory-cat="{{ mem.category }}" style="margin:0;" data-cursor="VIEW">
+              <img src="{% static mem.file %}" alt="{{ mem.title }}" loading="lazy" />
+              <figcaption class="memory-caption">
+                <span>{{ mem.category }}</span>
+                <strong>{{ mem.title }}</strong>
+              </figcaption>
+            </figure>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Feedback Section -->
+        <div id="feedback" style="margin-top:58px;">
+          <div class="section-heading-row">
+            <div>
+              <span class="section-eyebrow">07 // VISITOR REVIEWS</span>
+              <h2 class="section-heading">Recruiter &amp; Peer Feedback</h2>
+            </div>
+          </div>
+          <div class="feedback-layout">
+            <form id="feedback-form" class="feedback-form">
+              <div class="field-group">
+                <label for="fb-name">Name</label>
+                <input id="fb-name" class="input" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field-group">
+                <label for="fb-role">Role / Organization</label>
+                <input id="fb-role" class="input" type="text" placeholder="e.g. Recruiter / Engineer" />
+              </div>
+              <div class="field-group">
+                <label for="fb-category">Category</label>
+                <select id="fb-category" class="select">
+                  <option value="Overall">Overall</option>
+                  <option value="Design & UI">Design &amp; UI</option>
+                  <option value="Projects">Projects</option>
+                  <option value="AI & Voice">AI &amp; Voice</option>
+                  <option value="Game & Terminal">Game &amp; Terminal</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Rating</label>
+                <div class="stars-row">
+                  <button type="button" class="star-btn active" data-rating="1">★</button>
+                  <button type="button" class="star-btn active" data-rating="2">★</button>
+                  <button type="button" class="star-btn active" data-rating="3">★</button>
+                  <button type="button" class="star-btn active" data-rating="4">★</button>
+                  <button type="button" class="star-btn active" data-rating="5">★</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="fb-message">Feedback</label>
+                <textarea id="fb-message" class="textarea" rows="3" placeholder="Write your message..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-orange torn-btn">Submit Feedback</button>
+              <div id="feedback-status" style="font-size:0.8rem;color:var(--accent);font-family:var(--font-mono);"></div>
+            </form>
+            <div id="feedback-wall" class="feedback-wall"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // CURVED ARCH CHARCOAL CONTACT & EMAIL MARQUEE -->
+    <section id="contact" class="inv contact-arch has-paper-field">
+      <canvas class="paper-field-canvas" aria-hidden="true"></canvas>
+      <div class="section-inner">
+        <div class="contact-hero-row">
+          <div>
+            <span class="section-eyebrow">08 // OPEN FOR IMPACT</span>
+            <h2 class="section-heading" style="font-size:clamp(3rem, 7vw, 5.4rem);margin-bottom:16px;">
+              Let’s Build Something Real.
+            </h2>
+            <p style="margin:0 0 22px;color:var(--text-inv-muted);max-width:52ch;">
+              Available for collaborative software engineering, real-time WebRTC/Django systems, and IoT deployments.
+              Reach out directly or talk live with SAALIM.AI Voice Assistant.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-orange torn-btn" data-open-voice-call data-cursor="CALL AI">Start AI Voice Call</button>
+              <a href="{{ profile.links.whatsapp }}" target="_blank" rel="noopener" class="btn" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">WhatsApp Direct ↗</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="contact-portrait-stage" data-interactive-portrait tabindex="0" role="img" aria-label="Interactive portrait of Mohammed Saalim. The portrait follows your pointer and blinks.">
+              <img src="{% static 'portfolio/img/salim-photo-base.png' %}" alt="Mohammed Saalim Portrait" class="contact-cutout-img portrait-base" draggable="false" />
+              <img src="{% static 'portfolio/img/salim-iris-l.png' %}" alt="" aria-hidden="true" class="portrait-eye portrait-eye-left" draggable="false" />
+              <img src="{% static 'portfolio/img/salim-iris-r.png' %}" alt="" aria-hidden="true" class="portrait-eye portrait-eye-right" draggable="false" />
+              <img src="{% static 'portfolio/img/salim-lid-l.png' %}" alt="" aria-hidden="true" class="portrait-lid portrait-lid-left" draggable="false" />
+              <img src="{% static 'portfolio/img/salim-lid-r.png' %}" alt="" aria-hidden="true" class="portrait-lid portrait-lid-right" draggable="false" />
+            </div>
+            <span class="portrait-hint" aria-hidden="true">MOVE YOUR CURSOR · SAY HI</span>
+          </div>
+        </div>
+
+        <div class="email-marquee" data-copy-email="{{ profile.email }}" data-cursor="COPY EMAIL" title="Click to copy email">
+          <div class="email-marquee-track">
+            MOHAMMEDSAALIMISMIL@GMAIL.COM · CLICK TO COPY EMAIL · MOHAMMEDSAALIMISMIL@GMAIL.COM · CLICK TO COPY EMAIL ·&nbsp;
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <a href="tel:+91{{ profile.phone_raw }}" class="contact-tile">
+            <div><small>PHONE</small><strong>{{ profile.phone }}</strong></div><span>↗</span>
+          </a>
+          <a href="mailto:{{ profile.email }}" class="contact-tile">
+            <div><small>EMAIL</small><strong>{{ profile.email }}</strong></div><span>↗</span>
+          </a>
+          <a href="{{ profile.links.whatsapp }}" target="_blank" rel="noopener" class="contact-tile">
+            <div><small>WHATSAPP</small><strong>Message on WhatsApp</strong></div><span>↗</span>
+          </a>
+          <a href="{{ profile.links.linkedin }}" target="_blank" rel="noopener" class="contact-tile">
+            <div><small>LINKEDIN</small><strong>Mohammed Saalim</strong></div><span>↗</span>
+          </a>
+          <a href="{{ profile.links.github }}" target="_blank" rel="noopener" class="contact-tile">
+            <div><small>GITHUB</small><strong>github.com/mohammedsaalim0</strong></div><span>↗</span>
+          </a>
+          <a href="{{ profile.links.instagram }}" target="_blank" rel="noopener" class="contact-tile">
+            <div><small>INSTAGRAM</small><strong>@mohammedsaalim0_0</strong></div><span>↗</span>
+          </a>
+          <a href="{{ profile.links.resume }}" target="_blank" rel="noopener" class="contact-tile">
+            <div><small>RESUME</small><strong>Open Resume</strong></div><span>↗</span>
+          </a>
+          <a href="{{ profile.links.certifications }}" target="_blank" rel="noopener" class="contact-tile">
+            <div><small>CERTIFICATES</small><strong>NPTEL &amp; Spiders Portal</strong></div><span>↗</span>
+          </a>
+        </div>
+
+        <footer class="footer">
+          <span>{{ profile.name }} · {{ profile.college }} · Built with Django</span>
+          <a href="#top" style="color:var(--accent);text-decoration:none;">TOP ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Memory Lightbox -->
+  <div id="memory-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Memory viewer">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="Memory photo" />
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lb-title"></strong>
+          <div id="lb-caption" style="font-size:0.82rem;color:#a1a1aa;"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="lb-prev" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">Prev</button>
+          <button type="button" id="lb-next" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">Next</button>
+          <button type="button" id="lb-close" class="btn btn-orange btn-sm">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Controls -->
+  <div class="ai-fab-stack">
+    <button type="button" class="ai-fab voice-fab" data-open-voice-call data-cursor="CALL AI">AI Voice Call</button>
+    <button type="button" id="ai-chat-toggle" class="ai-fab" data-cursor="CHAT">Ask SAALIM.AI</button>
+  </div>
+
+  <!-- AI Chat Drawer -->
+  <aside id="ai-drawer" class="ai-drawer" aria-label="SAALIM.AI Chatbot">
+    <div class="ai-head">
+      <div>
+        <strong style="display:block;font-size:0.9rem;">SAALIM.AI Assistant</strong>
+        <small id="ai-engine-badge" style="font-family:var(--font-mono);font-size:0.68rem;color:#a1a1aa;">OLLAMA + PORTFOLIO ENGINE</small>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-orange btn-sm" data-open-voice-call>Call</button>
+        <button type="button" id="ai-close-btn" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">✕</button>
+      </div>
+    </div>
+
+    <div id="ai-messages" class="ai-messages">
+      <div class="ai-msg bot">Hi! I'm SAALIM.AI. Ask me about Mohammed Saalim's 7 LPA KGS offer, Besant Technologies internship, hackathons, skills, or any of his 5 live projects.</div>
+    </div>
+
+    <div class="ai-quick-chips">
+      <button type="button" class="term-chip" data-ai-prompt="Summarize Salim's placements and KGS offer">KGS 7 LPA?</button>
+      <button type="button" class="term-chip" data-ai-prompt="Tell me about all 5 projects">Projects</button>
+      <button type="button" class="term-chip" data-ai-prompt="What are his hackathons and certifications?">Certs</button>
+      <button type="button" class="term-chip" data-ai-prompt="How can I contact or hire Salim?">Contact</button>
+    </div>
+
+    <form id="ai-chat-form" class="ai-input-bar">
+      <input id="ai-chat-input" class="input" type="text" placeholder="Ask about Salim..." autocomplete="off" />
+      <button type="submit" class="btn btn-orange btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- Web AI Voice Call Modal -->
+  <div id="voice-modal" class="voice-modal" role="dialog" aria-modal="true" aria-label="Web AI Voice Call">
+    <div class="voice-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);">WEB AI VOICE CALL</span>
+        <span id="voice-timer" style="font-family:var(--font-mono);font-size:0.8rem;color:#a1a1aa;">00:00</span>
+      </div>
+
+      <div id="voice-orb-wrap" class="voice-orb-wrap">
+        <div class="voice-orb-ring"></div>
+        <div class="voice-orb">SAALIM.AI</div>
+      </div>
+
+      <div id="voice-status" style="font-weight:600;">Connecting...</div>
+
+      <div class="voice-bars" aria-hidden="true">
+        <div class="voice-bar"></div><div class="voice-bar"></div><div class="voice-bar"></div>
+        <div class="voice-bar"></div><div class="voice-bar"></div><div class="voice-bar"></div>
+        <div class="voice-bar"></div><div class="voice-bar"></div><div class="voice-bar"></div>
+      </div>
+
+      <div id="voice-transcript" class="voice-transcript"></div>
+
+      <form id="voice-text-form" style="display:flex;gap:8px;">
+        <input id="voice-text-input" class="input" type="text" placeholder="Type to speak with AI..." />
+        <button type="submit" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">Speak</button>
+      </form>
+
+      <div class="voice-actions">
+        <button type="button" id="voice-speaker-btn" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">Speaker: ON</button>
+        <button type="button" id="voice-mic-btn" class="btn btn-sm" style="color:#f4f1ea;border-color:rgba(244,241,234,0.35);">Mute Mic</button>
+        <button type="button" id="voice-hangup-btn" class="btn btn-sm" style="background:#ef4444;border-color:#ef4444;color:#fff;">End Call</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-dock" aria-label="Mobile Quick Navigation">
+    <a href="#projects">Work</a>
+    <a href="#interactive-deck">Game</a>
+    <a href="#memories">Photos</a>
+    <button type="button" id="mobile-ai-chat-btn">AI Chat</button>
+    <button type="button" data-open-voice-call>AI Call</button>
+  </nav>
+
+  <script>
+    window.PORTFOLIO_DATA = {{ portfolio_json|safe }};
+    window.INITIAL_FEEDBACK = {{ feedback_json|safe }};
+    window.INITIAL_LEADERBOARD = {{ leaderboard_json|safe }};
+  </script>
+  <script src="{% static 'portfolio/js/scene3d.js' %}?v=10"></script>
+  <script src="{% static 'portfolio/js/main.js' %}?v=9"></script>
+  <script src="{% static 'portfolio/js/game.js' %}"></script>
+  <script src="{% static 'portfolio/js/terminal.js' %}?v=4"></script>
+  <script src="{% static 'portfolio/js/ai_voice.js' %}"></script>
+</body>
+</html>
