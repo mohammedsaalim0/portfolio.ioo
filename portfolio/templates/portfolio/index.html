@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=29" />
+  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=30" />
 </head>
 <body class="booting" data-layout="grid" data-theme="light">
   <!-- Two-second portfolio startup transition -->
@@ -628,11 +628,38 @@
     <!-- 06 // CURVED ARCH CHARCOAL CONTACT & EMAIL MARQUEE -->
     <section id="contact" class="inv contact-arch has-paper-field">
       <canvas class="paper-field-canvas" aria-hidden="true"></canvas>
+      <div class="contact-sequence" data-contact-sequence aria-hidden="true">
+        <div class="contact-terminal" data-contact-terminal>
+          <div class="contact-terminal-bar"><span>SAALIM / BUILD CONSOLE</span><span data-contact-state>WAITING</span></div>
+          <pre><code data-contact-code></code></pre>
+          <button class="contact-run-button" type="button" data-contact-run tabindex="-1" hidden>▶ RUN</button>
+        </div>
+        <div class="contact-log-wall" data-contact-errors></div>
+        <div class="contact-robot" data-contact-robot>
+          <svg viewBox="0 0 120 128" role="presentation">
+            <path class="robot-antenna" d="M60 18V8" />
+            <circle class="robot-antenna-tip" cx="60" cy="7" r="5" />
+            <rect class="robot-head" x="19" y="20" width="82" height="63" rx="18" />
+            <rect class="robot-screen" x="29" y="30" width="62" height="42" rx="10" />
+            <circle class="robot-eye" cx="47" cy="49" r="5" />
+            <circle class="robot-eye" cx="73" cy="49" r="5" />
+            <path class="robot-mouth" d="M47 60h26" />
+            <path class="robot-ear" d="M19 44H9v18h10m82-18h10v18h-10" />
+            <rect class="robot-body" x="32" y="89" width="56" height="31" rx="10" />
+            <path class="robot-arm robot-arm-left" d="M32 97H19v15" />
+            <path class="robot-arm robot-arm-right" d="M88 97h13v15" />
+            <circle class="robot-hand" cx="19" cy="115" r="5" />
+            <circle class="robot-hand" cx="101" cy="115" r="5" />
+          </svg>
+          <span class="robot-status" data-contact-stop>STOP</span>
+          <span class="robot-success" data-contact-success>ALL SYSTEMS SUCCESSFUL ✓</span>
+        </div>
+      </div>
       <div class="section-inner">
         <div class="contact-hero-row">
           <div>
             <span class="section-eyebrow">08 // OPEN FOR IMPACT</span>
-            <h2 class="section-heading" style="font-size:clamp(3rem, 7vw, 5.4rem);margin-bottom:16px;">
+            <h2 class="section-heading contact-scatter-title" data-contact-scatter style="font-size:clamp(3rem, 7vw, 5.4rem);margin-bottom:16px;">
               Let’s Build Something Real.
             </h2>
             <p style="margin:0 0 22px;color:var(--text-inv-muted);max-width:52ch;">
@@ -796,7 +823,7 @@
     window.INITIAL_LEADERBOARD = {{ leaderboard_json|safe }};
   </script>
   <script src="{% static 'portfolio/js/scene3d.js' %}?v=20"></script>
-  <script src="{% static 'portfolio/js/main.js' %}?v=11"></script>
+  <script src="{% static 'portfolio/js/main.js' %}?v=12"></script>
   <script src="{% static 'portfolio/js/game.js' %}"></script>
   <script src="{% static 'portfolio/js/terminal.js' %}?v=4"></script>
   <script src="{% static 'portfolio/js/ai_voice.js' %}"></script>

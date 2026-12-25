@@ -1439,6 +1439,71 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
   margin: 0 auto;
   filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
 }
+.contact-sequence {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--font-mono);
+}
+.contact-terminal {
+  position: absolute;
+  z-index: 2;
+  top: 23%;
+  left: max(4vw, calc((100% - 1180px) / 2));
+  width: min(450px, 45vw);
+  padding: 12px 15px 14px;
+  border: 1px solid rgba(244, 241, 234, .22);
+  background: rgba(10, 12, 15, .82);
+  box-shadow: 0 14px 40px rgba(0,0,0,.28);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.contact-sequence.is-code .contact-terminal,
+.contact-sequence.is-error .contact-terminal,
+.contact-sequence.is-success .contact-terminal { opacity: .9; transform: none; }
+.contact-terminal-bar { display: flex; justify-content: space-between; gap: 12px; color: #aaa; font-size: .58rem; letter-spacing: .08em; }
+.contact-terminal-bar [data-contact-state] { color: var(--accent); }
+.contact-terminal pre { min-height: 62px; margin: 10px 0 7px; white-space: pre-wrap; color: #d9e4d5; font-size: clamp(.56rem, 1vw, .72rem); line-height: 1.55; }
+.contact-terminal code::after { content: ""; display: inline-block; width: 7px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: var(--accent); animation: contactCaret .7s steps(1) infinite; }
+@keyframes contactCaret { 50% { opacity: 0; } }
+.contact-run-button { border: 1px solid #ff8b32; padding: 7px 13px; color: #111; background: #ff8b32; font: 700 .66rem var(--font-mono); box-shadow: 0 0 18px rgba(255,139,50,.26); }
+.contact-run-button[hidden] { display: none; }
+.contact-run-button.is-running { animation: contactRunPulse .36s ease-in-out infinite alternate; }
+@keyframes contactRunPulse { to { transform: scale(.96); filter: brightness(1.3); } }
+.contact-log-wall { position: absolute; inset: -8% -3%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: space-around; gap: 12px 22px; padding: 28px 3vw; opacity: 0; transform: rotate(-7deg) scale(1.12); transition: opacity .5s ease, transform .8s ease; }
+.contact-log-wall span { color: #ff5a4f; font-size: clamp(.48rem, .9vw, .7rem); line-height: 1.4; text-shadow: 0 0 10px rgba(255,60,45,.38); white-space: nowrap; }
+.contact-sequence.is-error .contact-log-wall { opacity: .42; transform: rotate(-7deg) scale(1.12); }
+.contact-sequence.is-success .contact-log-wall { opacity: .24; transform: rotate(-7deg) scale(1.12); }
+.contact-log-wall.is-cleared span { color: #81e3a1; text-shadow: 0 0 10px rgba(70,240,130,.4); }
+.contact-robot { position: absolute; z-index: 3; right: 12%; bottom: 9%; width: 118px; opacity: 0; transform: translate3d(150px, 16px, 0) rotate(8deg); transition: opacity .42s ease, transform .7s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 8px 18px rgba(0,0,0,.4)); }
+.contact-robot svg { display: block; width: 100%; overflow: visible; }
+.contact-sequence.is-bot-enter .contact-robot { opacity: 1; transform: translate3d(0,0,0) rotate(0); }
+.robot-head,.robot-body { fill: #e7e1d3; stroke: #17191c; stroke-width: 4; }
+.robot-screen { fill: #171b20; stroke: #ff8b32; stroke-width: 3; }
+.robot-eye,.robot-antenna-tip { fill: #ff8b32; }
+.robot-mouth,.robot-ear,.robot-arm,.robot-antenna { fill: none; stroke: #17191c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.robot-antenna-tip { stroke: #17191c; stroke-width: 2; }
+.robot-hand { fill: #ff8b32; stroke: #17191c; stroke-width: 2; }
+.robot-arm-right { transform-origin: 88px 97px; transition: transform .3s ease; }
+.robot-status { position: absolute; right: -7px; bottom: 1px; border: 1px solid #ff5a4f; padding: 5px 8px; background: #151719; color: #ff7268; font-size: .58rem; font-weight: 700; letter-spacing: .08em; transition: color .2s, background .2s, transform .2s; }
+.contact-robot.is-pressing .robot-arm-right { transform: rotate(-44deg); }
+.contact-robot.is-pressing .robot-status { transform: translateY(3px) scale(.94); background: #ff5a4f; color: #111; }
+.robot-success { position: absolute; right: 50%; bottom: -22px; width: max-content; color: #9af0ad; font-size: .56rem; opacity: 0; transform: translate(50%, 5px); transition: opacity .3s, transform .3s; }
+.contact-sequence.is-success .robot-status { display: none; }
+.contact-sequence.is-success .robot-success { opacity: 1; transform: translate(50%, 0); }
+.contact-robot.is-happy .robot-mouth { d: path("M47 57 Q60 69 73 57"); stroke: #ff8b32; }
+.contact-robot.is-leaving { opacity: 0; transform: translate3d(190px,-24px,0) rotate(18deg) scale(.82); }
+.contact-scatter-word { display: inline-block; white-space: nowrap; }
+.contact-scatter-letter { display: inline-block; will-change: transform, opacity; }
+.contact-scatter-title.is-scattering { pointer-events: none; }
+@media (max-width: 760px) {
+  .contact-terminal { top: 20%; left: 4vw; width: 64vw; }
+  .contact-log-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .contact-robot { right: 5%; bottom: 6%; width: 96px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-portrait-blink-frame { transition: none; }
   .hero-code-pointer, .hero-code-run, .hero-portrait-caption { transition: none; animation: none !important; }
@@ -1699,7 +1764,7 @@ body.is-hire-scattering { overflow: hidden; }
   white-space: pre;
   line-height: 1.1;
   transform-origin: center;
-  animation: hireWordFall .78s cubic-bezier(.42,0,.78,.36) var(--fall-delay,0s) forwards;
+  animation: hireWordFall 1.48s cubic-bezier(.34,.08,.72,.42) var(--fall-delay,0s) forwards;
   will-change: transform, opacity, filter;
 }
 .hire-dust-particle {
@@ -1709,18 +1774,16 @@ body.is-hire-scattering { overflow: hidden; }
   border-radius: 50%;
   background: var(--dust-color, var(--accent));
   box-shadow: 0 0 6px currentColor;
-  animation: hireDustFall .68s ease-in var(--fall-delay,0s) forwards;
+  animation: hireDustFall 1.3s ease-in var(--fall-delay,0s) forwards;
   will-change: transform, opacity;
 }
 @keyframes hireWordFall {
   0% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); filter: blur(0); }
-  55% { opacity: .9; }
+  38% { opacity: 1; }
+  70% { opacity: .82; }
   100% { opacity: 0; transform: translate3d(var(--fall-x),var(--fall-y),0) rotate(var(--fall-rotation)) scale(.48); filter: blur(4px); }
 }
 @keyframes hireDustFall {
   0% { opacity: .9; transform: translate3d(0,0,0) scale(1); }
   100% { opacity: 0; transform: translate3d(var(--dust-x),var(--dust-y),0) scale(.15); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hire-word-particle, .hire-dust-particle { animation-duration: .08s; }
 }
