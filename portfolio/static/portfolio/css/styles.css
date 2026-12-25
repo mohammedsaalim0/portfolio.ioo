@@ -407,6 +407,7 @@ body[data-theme="dark"] .btn-ink {
 .hero-copy { position: relative; z-index: 1; }
 .hero-portrait {
   position: relative;
+  isolation: isolate;
   align-self: start;
   display: flex;
   align-items: flex-end;
@@ -417,7 +418,20 @@ body[data-theme="dark"] .btn-ink {
   overflow: hidden;
   pointer-events: none;
 }
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 4% 0 0;
+  background: #171719 url("../img/hero-leather-texture.png") center / cover no-repeat;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 6% 100%, 10% 93%, 4% 86%, 9% 78%, 3% 70%, 8% 62%, 4% 54%, 10% 46%, 4% 38%, 9% 30%, 3% 22%, 9% 14%, 5% 7%);
+}
+body[data-theme="dark"] .hero-portrait::before {
+  filter: grayscale(1) invert(1) brightness(1.08);
+}
 .hero-portrait-image {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
@@ -436,12 +450,12 @@ body[data-theme="dark"] .btn-ink {
   object-fit: contain;
   object-position: center bottom;
   opacity: 0;
-  transition: opacity 45ms ease-out;
+  transition: opacity 70ms ease-out;
   user-select: none;
 }
 .hero-portrait.is-blinking .hero-portrait-blink-frame {
   opacity: 1;
-  transition: opacity 45ms ease-in;
+  transition: opacity 70ms ease-in;
 }
 .hero-meta-row {
   display: flex;
@@ -1464,9 +1478,9 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
 @media (max-width: 760px) {
   .hero-grid { grid-template-columns: 1fr; gap: 0; }
   .hero-portrait {
-    order: -1;
+    order: 0;
     height: min(54vh, 520px);
-    margin: -44px auto 12px;
+    margin: 20px auto 16px;
   }
 }
 @media (max-width: 640px) {
