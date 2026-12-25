@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=28" />
+  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=29" />
 </head>
 <body class="booting" data-layout="grid" data-theme="light">
   <!-- Two-second portfolio startup transition -->
@@ -89,7 +89,7 @@
           <button type="button" class="layout-btn" data-set-layout="stream">Stream</button>
         </div>
         <a href="{{ profile.links.resume }}" target="_blank" rel="noopener" class="btn btn-sm" data-cursor="PDF">Resume</a>
-        <a href="#contact" class="btn btn-orange btn-sm torn-btn" data-cursor="HIRE">Hire Me</a>
+        <a href="#contact" class="btn btn-orange btn-sm torn-btn" data-cursor="HIRE" data-hire-scatter>Hire Me</a>
       </div>
     </div>
   </header>
@@ -632,7 +632,7 @@
         <div class="contact-hero-row">
           <div>
             <span class="section-eyebrow">08 // OPEN FOR IMPACT</span>
-            <h2 class="section-heading" style="font-size:clamp(3rem, 7vw, 5.4rem);margin-bottom:16px;">
+            <h2 class="section-heading contact-scatter-title" data-contact-scatter style="font-size:clamp(3rem, 7vw, 5.4rem);margin-bottom:16px;">
               Let’s Build Something Real.
             </h2>
             <p style="margin:0 0 22px;color:var(--text-inv-muted);max-width:52ch;">
@@ -796,7 +796,7 @@
     window.INITIAL_LEADERBOARD = {{ leaderboard_json|safe }};
   </script>
   <script src="{% static 'portfolio/js/scene3d.js' %}?v=20"></script>
-  <script src="{% static 'portfolio/js/main.js' %}?v=9"></script>
+  <script src="{% static 'portfolio/js/main.js' %}?v=10"></script>
   <script src="{% static 'portfolio/js/game.js' %}"></script>
   <script src="{% static 'portfolio/js/terminal.js' %}?v=4"></script>
   <script src="{% static 'portfolio/js/ai_voice.js' %}"></script>

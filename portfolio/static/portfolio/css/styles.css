@@ -1682,3 +1682,42 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
   }
   body { padding-bottom: 52px; }
 }
+
+/* Hire Me word fall and dust transition. */
+.hire-word-source-hidden { visibility: hidden !important; }
+body.is-hire-scattering { overflow: hidden; }
+.hire-dust-overlay { position: fixed; z-index: 100000; inset: 0; overflow: hidden; pointer-events: none; }
+.hire-word-particle {
+  position: absolute;
+  display: block;
+  white-space: pre;
+  line-height: 1.1;
+  transform-origin: center;
+  animation: hireWordFall 1.5s cubic-bezier(.34,.08,.72,.42) var(--fall-delay,0s) forwards;
+  will-change: transform, opacity, filter;
+}
+.hire-dust-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--dust-color, var(--accent));
+  box-shadow: 0 0 7px currentColor;
+  animation: hireDustFall 1.3s ease-in var(--fall-delay,0s) forwards;
+  will-change: transform, opacity;
+}
+@keyframes hireWordFall {
+  0% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); filter: blur(0); }
+  38% { opacity: 1; }
+  70% { opacity: .82; }
+  100% { opacity: 0; transform: translate3d(var(--fall-x),var(--fall-y),0) rotate(var(--fall-rotation)) scale(.48); filter: blur(4px); }
+}
+@keyframes hireDustFall {
+  0% { opacity: .92; transform: translate3d(0,0,0) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--dust-x),var(--dust-y),0) scale(.12); }
+}
+
+/* Contact headline scatters as the page is scrolled back up. */
+.contact-scatter-word { display: inline-block; white-space: nowrap; }
+.contact-scatter-letter { display: inline-block; will-change: transform, opacity; }
+.contact-scatter-title.is-scattering { pointer-events: none; }

@@ -625,4 +625,137 @@
       }
     });
   }
+
+  /* Hire Me: let the visible page copy fall into dust before going to Contact. */
+  document.querySelectorAll('[data-hire-scatter]').forEach((hireLink) => {
+    let transitioning = false;
+    hireLink.addEventListener('click', (event) => {
+      if (transitioning || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const destination = new URL(hireLink.href, window.location.href);
+      if (destination.origin !== window.location.origin) return;
+      event.preventDefault();
+      transitioning = true;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'hire-dust-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(overlay);
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const sourceNodes = new Set();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const parent = node.parentElement;
+        if (!parent || !node.nodeValue.trim() || parent.closest('.hire-dust-overlay,script,style,noscript')) continue;
+        const style = window.getComputedStyle(parent);
+        if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+        nodes.push(node);
+      }
+
+      nodes.forEach((node) => {
+        const parent = node.parentElement;
+        if (!parent) return;
+        const pattern = /\S+/g;
+        let match;
+        while ((match = pattern.exec(node.nodeValue))) {
+          const range = document.createRange();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          const rect = range.getBoundingClientRect();
+          if (!rect.width || !rect.height || rect.right < 0 || rect.left > width || rect.bottom < 0 || rect.top > height) continue;
+          const computed = window.getComputedStyle(parent);
+          const word = document.createElement('span');
+          word.className = 'hire-word-particle';
+          word.textContent = match[0];
+          word.style.left = `${rect.left}px`;
+          word.style.top = `${rect.top}px`;
+          word.style.color = computed.color;
+          word.style.fontFamily = computed.fontFamily;
+          word.style.fontSize = computed.fontSize;
+          word.style.fontWeight = computed.fontWeight;
+          word.style.letterSpacing = computed.letterSpacing;
+          word.style.setProperty('--fall-x', `${(Math.random() - .5) * 180}px`);
+          word.style.setProperty('--fall-y', `${220 + Math.random() * 300}px`);
+          word.style.setProperty('--fall-rotation', `${(Math.random() - .5) * 100}deg`);
+          word.style.setProperty('--fall-delay', `${Math.random() * .18}s`);
+          overlay.appendChild(word);
+          sourceNodes.add(parent);
+
+          for (let i = 0; i < 3; i += 1) {
+            const dust = document.createElement('i');
+            dust.className = 'hire-dust-particle';
+            dust.style.left = `${rect.left + Math.random() * Math.max(4, rect.width)}px`;
+            dust.style.top = `${rect.top + Math.random() * Math.max(4, rect.height)}px`;
+            dust.style.setProperty('--dust-x', `${(Math.random() - .5) * 120}px`);
+            dust.style.setProperty('--dust-y', `${100 + Math.random() * 190}px`);
+            dust.style.setProperty('--fall-delay', `${Math.random() * .22}s`);
+            dust.style.setProperty('--dust-color', Math.random() < .6 ? 'var(--accent)' : computed.color);
+            overlay.appendChild(dust);
+          }
+        }
+      });
+
+      sourceNodes.forEach((source) => source.classList.add('hire-word-source-hidden'));
+      document.body.classList.add('is-hire-scattering');
+      window.setTimeout(() => {
+        window.location.assign(destination.href);
+        window.setTimeout(() => {
+          sourceNodes.forEach((source) => source.classList.remove('hire-word-source-hidden'));
+          overlay.remove();
+          document.body.classList.remove('is-hire-scattering');
+          transitioning = false;
+        }, 360);
+      }, 1900);
+    });
+  });
+
+  /* Scatter only while the visitor scrolls back up past the Contact headline. */
+  const contactTitle = document.querySelector('[data-contact-scatter]');
+  if (contactTitle) {
+    const words = contactTitle.textContent.trim().replace(/\s+/g, ' ').split(' ');
+    const letters = [];
+    contactTitle.replaceChildren();
+    words.forEach((word, wordIndex) => {
+      const group = document.createElement('span');
+      group.className = 'contact-scatter-word';
+      [...word].forEach((character, letterIndex) => {
+        const letter = document.createElement('span');
+        letter.className = 'contact-scatter-letter';
+        letter.textContent = character;
+        letters.push({ letter, seed: wordIndex * 29 + letterIndex * 11 + 7 });
+        group.appendChild(letter);
+      });
+      contactTitle.appendChild(group);
+      if (wordIndex < words.length - 1) contactTitle.appendChild(document.createTextNode(' '));
+    });
+
+    let previousY = window.scrollY;
+    let scheduled = false;
+    const update = () => {
+      scheduled = false;
+      const scrollingUp = window.scrollY < previousY;
+      previousY = window.scrollY;
+      const top = contactTitle.getBoundingClientRect().top;
+      const progress = scrollingUp
+        ? Math.max(0, Math.min(1, (top - window.innerHeight * .16) / (window.innerHeight * .5)))
+        : 0;
+      letters.forEach(({ letter, seed }, index) => {
+        const wave = Math.sin(seed * 12.9898) * 43758.5453;
+        const random = wave - Math.floor(wave);
+        const direction = index % 2 ? 1 : -1;
+        letter.style.transform = `translate3d(${direction * (42 + random * 125) * progress}px,${(-35 - random * 165) * progress}px,0) rotate(${(random - .5) * 150 * progress}deg) scale(${1 - progress * .18})`;
+        letter.style.opacity = String(1 - progress * .96);
+      });
+      contactTitle.classList.toggle('is-scattering', progress > .03);
+    };
+    window.addEventListener('scroll', () => {
+      if (!scheduled) {
+        scheduled = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
 })();
