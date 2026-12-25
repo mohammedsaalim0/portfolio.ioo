@@ -252,3 +252,55 @@ function initPortraitCodeSequences() {
 }
 
 initPortraitCodeSequences();
+
+/* ============================================================================
+   SCATTER THE HERO NAME AS THE PAGE SCROLLS
+   ============================================================================ */
+function initScrollScatterTitle() {
+  const title = document.querySelector('[data-scroll-scatter]');
+  if (!title) return;
+  const name = title.textContent.trim();
+  const letters = [];
+  title.replaceChildren();
+  [...name].forEach((character, index) => {
+    if (character === ' ') {
+      title.appendChild(document.createTextNode(' '));
+      return;
+    }
+    const letter = document.createElement('span');
+    letter.className = 'hero-title-letter';
+    letter.setAttribute('aria-hidden', 'true');
+    letter.textContent = character;
+    letter.dataset.letterIndex = String(index);
+    title.appendChild(letter);
+    letters.push({ letter, index });
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let frame = 0;
+  const updateScatter = () => {
+    frame = 0;
+    const raw = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * .58)));
+    const progress = raw * raw * (3 - 2 * raw);
+    const midpoint = (letters.length - 1) / 2;
+    letters.forEach(({ letter, index }) => {
+      const seed = ((index * 9301 + 49297) % 233280) / 233280;
+      const side = (index - midpoint) / Math.max(1, midpoint);
+      const x = (side * 72 + (seed - .5) * 160) * progress;
+      const y = ((seed - .5) * 210 + (side < 0 ? -24 : 24)) * progress;
+      const rotation = ((seed - .5) * 150 + side * 30) * progress;
+      letter.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg) scale(${1 - progress * .16})`;
+      letter.style.opacity = String(1 - progress * .88);
+    });
+    title.classList.toggle('is-scattered', progress > .04);
+  };
+  const onScroll = () => {
+    if (!frame) frame = window.requestAnimationFrame(updateScatter);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateScatter();
+}
+
+initScrollScatterTitle();

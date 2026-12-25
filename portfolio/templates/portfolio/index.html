@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=26" />
+  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=27" />
 </head>
 <body class="booting" data-layout="grid" data-theme="light">
   <!-- Two-second portfolio startup transition -->
@@ -109,7 +109,7 @@
               <span>TUMAKURU, KARNATAKA, INDIA</span>
             </div>
 
-            <h1 class="hero-title">Mohammed Saalim</h1>
+            <h1 class="hero-title" data-scroll-scatter aria-label="Mohammed Saalim">Mohammed Saalim</h1>
             <p class="hero-lead">
               Software engineer who builds Django, IoT &amp; real-time web that feel
               <span class="pill-alive">alive.</span>
@@ -125,7 +125,7 @@
               <span class="hero-code-run" aria-hidden="true" hidden>RUN</span>
               <span class="hero-code-pointer" aria-hidden="true"><svg viewBox="0 0 28 36" focusable="false"><path d="M2 2v27l7-7 6 12 5-3-6-12 10-1z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round" /></svg></span>
             </figure>
-            <p class="hero-portrait-caption" data-text="ENGINEERING STUDENT!">ENGINEERING STUDENT!</p>
+            <p class="hero-portrait-caption" data-text="ENGINEERING STUDENT!"><span class="caption-white">ENGINEERING</span> <span class="caption-ink">STUDENT!</span></p>
           </div>
 
           <div class="hero-details">
@@ -795,7 +795,7 @@
     window.INITIAL_FEEDBACK = {{ feedback_json|safe }};
     window.INITIAL_LEADERBOARD = {{ leaderboard_json|safe }};
   </script>
-  <script src="{% static 'portfolio/js/scene3d.js' %}?v=17"></script>
+  <script src="{% static 'portfolio/js/scene3d.js' %}?v=18"></script>
   <script src="{% static 'portfolio/js/main.js' %}?v=9"></script>
   <script src="{% static 'portfolio/js/game.js' %}"></script>
   <script src="{% static 'portfolio/js/terminal.js' %}?v=4"></script>
