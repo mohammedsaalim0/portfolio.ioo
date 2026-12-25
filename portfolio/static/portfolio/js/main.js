@@ -744,9 +744,16 @@
       letters.forEach(({ letter, seed }, index) => {
         const wave = Math.sin(seed * 12.9898) * 43758.5453;
         const random = wave - Math.floor(wave);
-        const direction = index % 2 ? 1 : -1;
-        letter.style.transform = `translate3d(${direction * (42 + random * 125) * progress}px,${(-35 - random * 165) * progress}px,0) rotate(${(random - .5) * 150 * progress}deg) scale(${1 - progress * .18})`;
-        letter.style.opacity = String(1 - progress * .96);
+        const angle = random * Math.PI * 2;
+        const scatter = Math.max(0, Math.min(1, (progress - (index % 7) * .012) / .91));
+        const eased = scatter * scatter * (3 - 2 * scatter);
+        const distance = 90 + random * 290;
+        const x = Math.cos(angle) * distance * eased;
+        const y = Math.sin(angle) * distance * eased + 80 * eased;
+        const spin = (random - .5) * 520 * eased;
+        letter.style.transform = `translate3d(${x}px,${y}px,0) rotate(${spin}deg) scale(${1 - eased * .52})`;
+        letter.style.opacity = String(1 - eased * .985);
+        letter.style.filter = `blur(${eased * 2.2}px)`;
       });
       contactTitle.classList.toggle('is-scattering', progress > .03);
     };

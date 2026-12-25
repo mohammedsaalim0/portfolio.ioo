@@ -1726,5 +1726,6 @@ body.is-hire-scattering { overflow: hidden; }
 
 /* Contact headline scatters as the page is scrolled back up. */
 .contact-scatter-word { display: inline-block; white-space: nowrap; }
-.contact-scatter-letter { display: inline-block; will-change: transform, opacity; }
+.contact-scatter-title { perspective: 900px; }
+.contact-scatter-letter { display: inline-block; will-change: transform, opacity, filter; transition: transform .1s ease-out, opacity .1s linear, filter .1s linear; }
 .contact-scatter-title.is-scattering { pointer-events: none; }
