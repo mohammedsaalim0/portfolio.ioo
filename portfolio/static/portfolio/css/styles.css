@@ -1655,6 +1655,13 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
   .hero-portrait-image, .hero-portrait-blink-frame { transform: scale(1.02); }
 }
 @media (max-width: 640px) {
+  .nav-inner { width: calc(100% - 16px); gap: 6px; }
+  .brand { gap: 6px; font-size: 0.64rem; letter-spacing: 0.015em; }
+  .brand-badge { padding: 4px 6px; font-size: 0.9rem; }
+  .nav-actions { gap: 4px; }
+  .theme-toggle { gap: 0; padding: 5px 6px; }
+  #theme-label { display: none; }
+  .nav-actions .btn-sm { padding: 6px 7px; font-size: 0.6rem; letter-spacing: 0.01em; white-space: nowrap; }
   .hero-portrait { height: min(46vh, 400px); }
   .kpi-strip { grid-template-columns: repeat(2, 1fr); }
   .mobile-pad { display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; justify-content: center; }
