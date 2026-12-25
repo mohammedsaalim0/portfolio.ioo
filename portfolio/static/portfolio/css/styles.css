@@ -407,13 +407,13 @@ body[data-theme="dark"] .btn-ink {
 .hero-copy { position: relative; z-index: 1; }
 .hero-portrait {
   position: relative;
-  align-self: end;
+  align-self: start;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: min(72vh, 720px);
+  height: min(88vh, 820px);
   aspect-ratio: 771 / 1024;
-  margin: 0 0 -64px auto;
+  margin: -44px 0 -64px auto;
   overflow: hidden;
   pointer-events: none;
 }
