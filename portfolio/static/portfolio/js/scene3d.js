@@ -70,3 +70,98 @@ function initBlinkPortraits() {
 }
 
 initBlinkPortraits();
+
+/* ============================================================================
+   HERO PORTRAIT CODE → RUN → BUILD CELEBRATION
+   ============================================================================ */
+function initPortraitCodeSequences() {
+  const lines = [
+    '// JavaScript + Python + SQL',
+    'const stack = ["JS", "Python"];',
+    'const query = "SELECT * FROM builds";',
+    'async function runBuild() {',
+    '  await ship("saalim.xyz");',
+    '}',
+    '# engineering student: READY'
+  ];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+  document.querySelectorAll('[data-portrait-sequence]').forEach((column) => {
+    const output = column.querySelector('[data-code-output]');
+    const run = column.querySelector('.hero-code-run');
+    const rain = column.querySelector('.hero-code-rain');
+    if (!output || !run || !rain) return;
+
+    if (reducedMotion) {
+      output.textContent = lines.join('\n');
+      column.classList.add('is-sequence-complete');
+      return;
+    }
+
+    let stopped = false;
+    column.addEventListener('DOMNodeRemoved', () => { stopped = true; }, { once: true });
+
+    const makeRain = () => {
+      const tokens = ['JS', 'PY', 'SQL', '0101', '{}', '</>', 'RUN', 'SHIP', '&&', '1010'];
+      const drops = document.createDocumentFragment();
+      for (let i = 0; i < 34; i += 1) {
+        const drop = document.createElement('span');
+        drop.className = 'hero-code-drop';
+        drop.textContent = tokens[Math.floor(Math.random() * tokens.length)];
+        drop.style.left = `${Math.random() * 92 + 3}%`;
+        drop.style.setProperty('--drop-time', `${0.72 + Math.random() * 0.72}s`);
+        drop.style.setProperty('--drop-delay', `${Math.random() * 0.42}s`);
+        drop.style.setProperty('--drop-distance', `${145 + Math.random() * 185}px`);
+        drops.appendChild(drop);
+      }
+      rain.replaceChildren(drops);
+    };
+
+    const play = async () => {
+      while (!stopped && column.isConnected) {
+        if (document.hidden) {
+          await wait(500);
+          continue;
+        }
+
+        column.classList.remove('is-code-ready', 'is-code-running', 'is-sequence-complete');
+        rain.replaceChildren();
+        run.hidden = true;
+        run.classList.remove('is-pressed');
+        run.textContent = 'RUN';
+        output.textContent = '';
+
+        for (const line of lines) {
+          for (const char of line) {
+            if (stopped) return;
+            output.textContent += char;
+            await wait(19);
+          }
+          output.textContent += '\n';
+          await wait(95);
+        }
+
+        run.hidden = false;
+        column.classList.add('is-code-ready');
+        await wait(850);
+        column.classList.add('is-code-running');
+        run.classList.add('is-pressed');
+        run.textContent = 'RUNNING';
+        await wait(420);
+        run.classList.remove('is-pressed');
+        run.textContent = 'DONE';
+        makeRain();
+        await wait(1500);
+        rain.replaceChildren();
+        column.classList.remove('is-code-ready', 'is-code-running');
+        column.classList.add('is-sequence-complete');
+        await wait(4300);
+      }
+    };
+
+    play();
+  });
+}
+
+initPortraitCodeSequences();
