@@ -627,144 +627,6 @@
   }
 
   /* ------------------------------------------------------------------
-     9. Contact section code, error storm, and stop-bot sequence
-     ------------------------------------------------------------------ */
-  const contactSequence = document.querySelector('[data-contact-sequence]');
-  if (contactSequence) {
-    const codeOutput = contactSequence.querySelector('[data-contact-code]');
-    const runButton = contactSequence.querySelector('[data-contact-run]');
-    const stateLabel = contactSequence.querySelector('[data-contact-state]');
-    const errorWall = contactSequence.querySelector('[data-contact-errors]');
-    const robot = contactSequence.querySelector('[data-contact-robot]');
-    const stopButton = contactSequence.querySelector('[data-contact-stop]');
-    const successLabel = contactSequence.querySelector('[data-contact-success]');
-    const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
-    const logLines = [
-      'ERROR 0x00: build process stalled', 'ERROR: runtime handshake failed',
-      'ERROR 503: service unavailable', 'ERROR: retry limit exceeded',
-      'ERROR 0x19: dependency timeout', 'ERROR: worker queue overflow',
-      'ERROR: response checksum mismatch', 'ERROR 500: task failed',
-      'ERROR: connection refused', 'ERROR 0xFF: unknown exception',
-      'ERROR: process needs attention', 'ERROR: stopping runaway task',
-    ];
-    const paintLogs = (success = false) => {
-      errorWall.replaceChildren();
-      for (let i = 0; i < 36; i += 1) {
-        const line = document.createElement('span');
-        line.textContent = success
-          ? `SUCCESS 0x${String(i + 16).padStart(2, '0')}: system recovered`
-          : logLines[(i * 7 + Math.floor(i / 4)) % logLines.length];
-        errorWall.appendChild(line);
-      }
-      errorWall.classList.toggle('is-cleared', success);
-    };
-
-    const runContactSequence = async () => {
-      if (contactSequence.dataset.played === 'true') return;
-      contactSequence.dataset.played = 'true';
-      const source = [
-        'async function buildPortfolio() {',
-        '  await ship(python, javascript, sql);',
-        '  return "ready";',
-        '}',
-      ].join('\n');
-      contactSequence.classList.add('is-code');
-      stateLabel.textContent = 'COMPILING';
-      codeOutput.textContent = '';
-      for (const character of source) {
-        codeOutput.textContent += character;
-        await wait(17);
-      }
-      runButton.hidden = false;
-      stateLabel.textContent = 'READY';
-      await wait(520);
-      runButton.classList.add('is-running');
-      runButton.textContent = 'RUNNING…';
-      stateLabel.textContent = 'EXECUTING';
-      await wait(520);
-      runButton.classList.remove('is-running');
-      runButton.textContent = '✓ RUN';
-      paintLogs(false);
-      contactSequence.classList.add('is-error');
-      stateLabel.textContent = 'ERRORS DETECTED';
-      await wait(1150);
-      contactSequence.classList.add('is-bot-enter');
-      await wait(720);
-      robot.classList.add('is-pressing');
-      stopButton.textContent = 'STOP';
-      await wait(470);
-      robot.classList.remove('is-pressing');
-      robot.classList.add('is-happy');
-      robot.querySelector('.robot-mouth').setAttribute('d', 'M47 57 Q60 69 73 57');
-      paintLogs(true);
-      contactSequence.classList.remove('is-error');
-      contactSequence.classList.add('is-success');
-      stateLabel.textContent = 'SUCCESS';
-      successLabel.textContent = 'ALL SYSTEMS SUCCESSFUL ✓';
-      runButton.textContent = '✓ SUCCESS';
-      await wait(1250);
-      robot.classList.add('is-leaving');
-    };
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          runContactSequence();
-        }
-      }, { threshold: .22 });
-      observer.observe(contactSequence.parentElement);
-    } else {
-      runContactSequence();
-    }
-  }
-
-  /* Scatter contact headline words as the user scrolls back up past it. */
-  const contactTitle = document.querySelector('[data-contact-scatter]');
-  if (contactTitle) {
-    const titleText = contactTitle.textContent.trim().replace(/\s+/g, ' ');
-    const titleWords = [];
-    contactTitle.replaceChildren();
-    titleText.split(' ').forEach((word, wordIndex, words) => {
-      const group = document.createElement('span');
-      group.className = 'contact-scatter-word';
-      [...word].forEach((character, letterIndex) => {
-        const letter = document.createElement('span');
-        letter.className = 'contact-scatter-letter';
-        letter.textContent = character;
-        titleWords.push({ letter, seed: wordIndex * 19 + letterIndex * 7 + 3 });
-        group.appendChild(letter);
-      });
-      contactTitle.appendChild(group);
-      if (wordIndex < words.length - 1) contactTitle.appendChild(document.createTextNode(' '));
-    });
-
-    let lastScroll = window.scrollY;
-    let scrollFrame = 0;
-    const updateContactScatter = () => {
-      scrollFrame = 0;
-      const scrollingUp = window.scrollY < lastScroll;
-      lastScroll = window.scrollY;
-      const headingTop = contactTitle.getBoundingClientRect().top;
-      const progress = scrollingUp
-        ? Math.max(0, Math.min(1, (headingTop - window.innerHeight * .16) / (window.innerHeight * .5)))
-        : 0;
-      titleWords.forEach(({ letter, seed }, index) => {
-        const noise = Math.sin(seed * 12.9898) * 43758.5453;
-        const random = noise - Math.floor(noise);
-        const side = index % 2 ? 1 : -1;
-        letter.style.transform = `translate3d(${side * (35 + random * 125) * progress}px,${(-30 - random * 160) * progress}px,0) rotate(${(random - .5) * 150 * progress}deg) scale(${1 - progress * .2})`;
-        letter.style.opacity = String(1 - progress * .94);
-      });
-      contactTitle.classList.toggle('is-scattering', progress > .03);
-    };
-    window.addEventListener('scroll', () => {
-      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateContactScatter);
-    }, { passive: true });
-    updateContactScatter();
-  }
-
-  /* ------------------------------------------------------------------
      9. Hire Me word-fall transition into its destination
      ------------------------------------------------------------------ */
   document.querySelectorAll('[data-hire-scatter]').forEach((hireLink) => {
@@ -843,6 +705,7 @@
 
       sourceNodes.forEach((source) => source.classList.add('hire-word-source-hidden'));
       document.body.classList.add('is-hire-scattering');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.setTimeout(() => {
         window.location.assign(destination.href);
         window.setTimeout(() => {
@@ -851,7 +714,7 @@
           document.body.classList.remove('is-hire-scattering');
           transitioning = false;
         }, 320);
-      }, 1850);
+      }, reducedMotion ? 80 : 720);
     });
   });
 })();
