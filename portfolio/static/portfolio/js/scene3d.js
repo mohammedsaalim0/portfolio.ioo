@@ -51,7 +51,7 @@ function initBlinkPortraits() {
       if (disposed || portrait.classList.contains('is-blinking')) return;
       portrait.classList.add('is-blinking');
       window.clearTimeout(blinkEnd);
-      blinkEnd = window.setTimeout(() => portrait.classList.remove('is-blinking'), 155);
+      blinkEnd = window.setTimeout(() => portrait.classList.remove('is-blinking'), 110);
       scheduleBlink();
     };
 

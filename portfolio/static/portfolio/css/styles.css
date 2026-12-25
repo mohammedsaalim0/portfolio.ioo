@@ -436,6 +436,7 @@ body[data-theme="dark"] .btn-ink {
   opacity: 0;
   transform: translateY(2px) scaleY(.12);
   transform-origin: center;
+  transition: transform 55ms ease-out, opacity 25ms linear;
   background-image: url("../img/salim-cutout.png");
   background-size: 1250% 4000%;
   background-repeat: no-repeat;
@@ -455,7 +456,7 @@ body[data-theme="dark"] .btn-ink {
 .hero-portrait.is-blinking .portrait-blink {
   opacity: 1;
   transform: translateY(0) scaleY(1);
-  transition: transform 55ms ease-in, opacity 25ms linear;
+  transition: transform 45ms ease-in, opacity 20ms linear;
 }
 .hero-meta-row {
   display: flex;
