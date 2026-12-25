@@ -123,53 +123,58 @@ function initPortraitCodeSequences() {
       const rect = column.querySelector('.hero-portrait').getBoundingClientRect();
       const width = rect.width;
       const height = rect.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      rain.width = Math.round(width * dpr);
-      rain.height = Math.round(height * dpr);
-      const ctx = rain.getContext('2d');
-      if (!ctx || !width || !height) { resolve(); return; }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+      if (!width || !height) { resolve(); return; }
       const darkTheme = document.body.dataset.theme === 'dark';
       const palettes = darkTheme
         ? [
-            { text: '#181818', card: 'rgba(255,255,255,.88)' },
-            { text: '#fffaf0', card: 'rgba(18,18,19,.84)' },
-            { text: '#171717', card: 'rgba(250,125,11,.92)' }
+            { text: '#181818', card: 'rgba(255,255,255,.9)' },
+            { text: '#fffaf0', card: 'rgba(18,18,19,.88)' },
+            { text: '#171717', card: 'rgba(250,125,11,.94)' }
           ]
         : [
-            { text: '#fffaf0', card: 'rgba(18,18,19,.86)' },
-            { text: '#181818', card: 'rgba(255,255,255,.88)' },
-            { text: '#171717', card: 'rgba(250,125,11,.92)' }
+            { text: '#fffaf0', card: 'rgba(18,18,19,.88)' },
+            { text: '#181818', card: 'rgba(255,255,255,.9)' },
+            { text: '#171717', card: 'rgba(250,125,11,.94)' }
           ];
-      const tokens = ['JS', 'PY', 'SQL', '01', '{}', '</>', 'RUN', '&&', '1010'];
-      const drops = Array.from({ length: 38 }, (_, index) => ({
-        label: tokens[Math.floor(Math.random() * tokens.length)],
-        x: width * (.055 + Math.random() * .89),
-        y: -24 - Math.random() * height * .2,
-        vx: (Math.random() - .5) * 1.2,
-        vy: .7 + Math.random() * 1.6,
-        angle: (Math.random() - .5) * .28,
-        spin: (Math.random() - .5) * .025,
-        bounce: 0,
-        passedHead: false,
-        palette: palettes[index % palettes.length]
-      }));
+      const labels = ['JS', 'PY', 'SQL', '01', '{}', '</>', 'RUN', '&&', '1010'];
+      const drops = Array.from({ length: 38 }, (_, index) => {
+        const token = document.createElement('span');
+        token.className = 'hero-physics-token';
+        token.textContent = labels[Math.floor(Math.random() * labels.length)];
+        token.style.color = palettes[index % palettes.length].text;
+        token.style.background = palettes[index % palettes.length].card;
+        rain.appendChild(token);
+        return {
+          element: token,
+          x: width * (.055 + Math.random() * .89),
+          y: -24 - Math.random() * height * .2,
+          vx: (Math.random() - .5) * 1.2,
+          vy: .7 + Math.random() * 1.6,
+          angle: (Math.random() - .5) * .28,
+          spin: (Math.random() - .5) * .025,
+          bounce: 0,
+          passedHead: false
+        };
+      });
+      const scale = window.innerWidth <= 760 ? 1.02 : 1.12;
+      const imageHeight = Math.min(height, width / (771 / 1024)) * scale;
+      const imageTop = height - imageHeight;
+      const headTop = imageTop + imageHeight * .078;
+      const headRadiusX = width * .235 * scale;
+      const headRadiusY = imageHeight * .2;
       const headSurface = (x) => {
-        const radiusX = width * .235;
-        const distance = (x - width * .5) / radiusX;
+        const distance = (x - width * .5) / headRadiusX;
         if (Math.abs(distance) >= 1) return null;
-        return height * .11 + height * .2 * (1 - Math.sqrt(1 - distance * distance));
+        return headTop + headRadiusY * (1 - Math.sqrt(1 - distance * distance));
       };
       const started = performance.now();
-      const duration = 2100;
+      const duration = 2300;
 
-      const drawFrame = (now) => {
-        ctx.clearRect(0, 0, width, height);
+      const step = (now) => {
         for (const drop of drops) {
           const previousY = drop.y;
-          drop.vy = Math.min(7.5, drop.vy + .22);
-          drop.vx *= .997;
+          drop.vy = Math.min(7.2, drop.vy + .34);
+          drop.vx *= .998;
           drop.x += drop.vx;
           drop.y += drop.vy;
           drop.angle += drop.spin;
@@ -178,38 +183,22 @@ function initPortraitCodeSequences() {
           if (!drop.passedHead && drop.vy > 0 && surface !== null && previousY < surface - 9 && drop.y >= surface - 9) {
             drop.y = surface - 9;
             if (drop.bounce === 0) {
-              drop.vy = -drop.vy * .3;
-              drop.vx += (drop.x < width * .5 ? -1 : 1) * (.35 + Math.random() * .5);
+              drop.vy = -drop.vy * .34;
+              drop.vx += (drop.x < width * .5 ? -1 : 1) * (.35 + Math.random() * .55);
               drop.spin *= -1;
               drop.bounce = 1;
             } else {
-              drop.vy = Math.max(1.6, drop.vy * .28);
+              drop.vy = Math.max(1.8, drop.vy * .32);
               drop.passedHead = true;
             }
           }
           if (drop.x < 2 || drop.x > width - 2) drop.vx *= -1;
-
-          ctx.save();
-          ctx.translate(drop.x, drop.y);
-          ctx.rotate(drop.angle);
-          ctx.font = '700 11px JetBrains Mono, monospace';
-          const textWidth = ctx.measureText(drop.label).width;
-          const boxWidth = textWidth + 10;
-          const boxHeight = 18;
-          ctx.fillStyle = drop.palette.card;
-          ctx.beginPath();
-          ctx.roundRect(-boxWidth / 2, -boxHeight / 2, boxWidth, boxHeight, 4);
-          ctx.fill();
-          ctx.fillStyle = drop.palette.text;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(drop.label, 0, .5);
-          ctx.restore();
+          drop.element.style.transform = `translate3d(${drop.x}px, ${drop.y}px, 0) rotate(${drop.angle}rad)`;
         }
-        if (now - started < duration) window.requestAnimationFrame(drawFrame);
-        else { ctx.clearRect(0, 0, width, height); resolve(); }
+        if (now - started < duration) window.requestAnimationFrame(step);
+        else { rain.replaceChildren(); resolve(); }
       };
-      window.requestAnimationFrame(drawFrame);
+      window.requestAnimationFrame(step);
     });
 
     const play = async () => {
@@ -220,7 +209,7 @@ function initPortraitCodeSequences() {
         }
 
         column.classList.remove('is-code-ready', 'is-code-running', 'is-sequence-complete');
-        rain.getContext('2d')?.clearRect(0, 0, rain.width, rain.height);
+        rain.replaceChildren();
         run.hidden = true;
         run.classList.remove('is-pressed');
         run.textContent = 'RUN';

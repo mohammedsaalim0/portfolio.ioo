@@ -422,7 +422,7 @@ body[data-theme="dark"] .btn-ink {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: auto;
+  height: min(88vh, 820px);
   min-height: 0;
   width: 100%;
   aspect-ratio: 771 / 1024;
@@ -449,6 +449,8 @@ body[data-theme="dark"] .hero-portrait::before {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
+  transform: scale(1.12);
+  transform-origin: center bottom;
   filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .2));
   user-select: none;
 }
@@ -461,6 +463,8 @@ body[data-theme="dark"] .hero-portrait::before {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
+  transform: scale(1.12);
+  transform-origin: center bottom;
   opacity: 0;
   transition: opacity 70ms ease-out;
   user-select: none;
@@ -543,6 +547,19 @@ body[data-theme="dark"] .hero-code-line.is-sql { color: #ce5b05; }
   clip-path: inset(0 0 42% 0);
   overflow: hidden;
   pointer-events: none;
+}
+.hero-physics-token {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-block;
+  padding: 3px 5px;
+  border: 1px solid rgba(0, 0, 0, .3);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .34);
+  font: 700 11px/1 var(--font-mono);
+  white-space: nowrap;
+  will-change: transform;
 }
 .hero-portrait-caption {
   position: relative;
@@ -1617,8 +1634,10 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
     margin: 16px auto 26px;
   }
   .hero-portrait {
+    height: min(48vh, 390px);
     margin: 0;
   }
+  .hero-portrait-image, .hero-portrait-blink-frame { transform: scale(1.02); }
 }
 @media (max-width: 640px) {
   .hero-portrait { height: min(46vh, 400px); }
