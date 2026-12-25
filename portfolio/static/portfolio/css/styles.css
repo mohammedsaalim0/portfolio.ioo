@@ -1218,27 +1218,23 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
   gap: 28px;
   align-items: center;
 }
-.contact-portrait-stage {
-  position: relative;
-  width: min(290px, 100%);
-  aspect-ratio: 771 / 1024;
-  margin: 0 auto;
-  perspective: 850px;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--portrait-tilt-x, 0deg)) rotateY(var(--portrait-tilt-y, 0deg));
-  transition: transform 260ms cubic-bezier(.2,.72,.25,1), filter 260ms ease;
-  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
-  outline: none;
-  touch-action: pan-y;
-}
-.contact-portrait-stage:focus-visible {
-  filter: drop-shadow(0 0 10px rgba(235, 114, 48, .45)) drop-shadow(0 16px 28px rgba(0, 0, 0, .55));
-}
 .contact-cutout-img {
-  width: 100%;
-  height: 100%;
+  width: min(290px, 100%);
   display: block;
   margin: 0 auto;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+}
+.hero-blink-portrait {
+  position: relative;
+  width: min(220px, 58vw);
+  aspect-ratio: 771 / 1024;
+  margin: 18px auto 0;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .42));
+}
+.hero-blink-base {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   user-select: none;
   pointer-events: none;
@@ -1255,38 +1251,28 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
 .portrait-eye {
   z-index: 2;
   width: 4.15%;
-  transform: translate(-50%, -50%) translate3d(var(--eye-x, 0px), var(--eye-y, 0px), 8px);
-  transition: transform 90ms ease-out;
+  transform: translate(-50%, -50%);
 }
 .portrait-eye-left { left: 42.8%; top: 30.5%; }
 .portrait-eye-right { left: 56.7%; top: 30.5%; }
 .portrait-lid {
   z-index: 3;
   width: 8.3%;
-  left: 0;
-  top: 0;
   opacity: 0;
-  transform: translate(-50%, -50%) scaleY(.15) translateZ(10px);
+  transform: translate(-50%, -50%) scaleY(.15);
   transform-origin: center 52%;
 }
 .portrait-lid-left { left: 42.8%; top: 30.5%; }
 .portrait-lid-right { left: 56.7%; top: 30.5%; }
-.contact-portrait-stage.is-blinking .portrait-eye { opacity: 0; }
-.contact-portrait-stage.is-blinking .portrait-lid {
+.hero-blink-portrait.is-blinking .portrait-eye { opacity: 0; }
+.hero-blink-portrait.is-blinking .portrait-lid {
   opacity: 1;
-  transform: translate(-50%, -50%) scaleY(1) translateZ(10px);
+  transform: translate(-50%, -50%) scaleY(1);
   transition: transform 70ms ease-in, opacity 30ms linear;
 }
-.portrait-hint {
-  display: block;
-  margin: 12px auto 0;
-  text-align: center;
-  color: var(--text-inv-muted);
-  font-family: var(--font-mono);
-  font-size: .62rem;
-  letter-spacing: .11em;
-}
-.email-marquee {
+@media (prefers-reduced-motion: reduce) {
+  .portrait-lid { transition: none; }
+}.email-marquee {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   overflow: hidden;

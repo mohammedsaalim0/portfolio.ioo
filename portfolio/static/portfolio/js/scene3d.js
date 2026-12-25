@@ -33,71 +33,42 @@ function initPaperFields() {
 
 initPaperFields();
 /* ============================================================================
-   INTERACTIVE PHOTO PORTRAIT: cursor-following eyes, natural blinks, soft 3D tilt
+   BLINK-ONLY HERO PORTRAIT
    ============================================================================ */
-function initInteractivePortraits() {
+function initBlinkPortraits() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('[data-interactive-portrait]').forEach((stage) => {
-    let blinkTimer = 0;
-    let blinkEndTimer = 0;
+  document.querySelectorAll('[data-blink-portrait]').forEach((portrait) => {
+    let nextBlink = 0;
+    let blinkEnd = 0;
     let disposed = false;
 
-    const resetPose = () => {
-      stage.style.setProperty('--eye-x', '0px');
-      stage.style.setProperty('--eye-y', '0px');
-      stage.style.setProperty('--portrait-tilt-x', '0deg');
-      stage.style.setProperty('--portrait-tilt-y', '0deg');
-    };
-
     const scheduleBlink = () => {
-      window.clearTimeout(blinkTimer);
+      window.clearTimeout(nextBlink);
       if (disposed || document.hidden || prefersReducedMotion) return;
-      blinkTimer = window.setTimeout(() => blink(), 2700 + Math.random() * 2500);
+      nextBlink = window.setTimeout(blink, 3200 + Math.random() * 2500);
     };
 
     const blink = () => {
-      if (disposed || stage.classList.contains('is-blinking')) return;
-      stage.classList.add('is-blinking');
-      window.clearTimeout(blinkEndTimer);
-      blinkEndTimer = window.setTimeout(() => stage.classList.remove('is-blinking'), 125);
+      if (disposed || portrait.classList.contains('is-blinking')) return;
+      portrait.classList.add('is-blinking');
+      window.clearTimeout(blinkEnd);
+      blinkEnd = window.setTimeout(() => portrait.classList.remove('is-blinking'), 125);
       scheduleBlink();
     };
 
-    stage.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
-      const rect = stage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
-      const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
-      const eyeRange = prefersReducedMotion ? 1.5 : 3.2;
-      stage.style.setProperty('--eye-x', `${(x * eyeRange).toFixed(1)}px`);
-      stage.style.setProperty('--eye-y', `${(y * eyeRange * 0.55).toFixed(1)}px`);
-      stage.style.setProperty('--portrait-tilt-x', `${prefersReducedMotion ? 0 : (-y * 3.1).toFixed(2)}deg`);
-      stage.style.setProperty('--portrait-tilt-y', `${prefersReducedMotion ? 0 : (x * 4.2).toFixed(2)}deg`);
-    });
-
-    stage.addEventListener('pointerleave', resetPose);
-    stage.addEventListener('focus', () => scheduleBlink());
-    stage.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        blink();
-      }
-    });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) window.clearTimeout(blinkTimer);
+      if (document.hidden) window.clearTimeout(nextBlink);
       else scheduleBlink();
     });
 
     scheduleBlink();
-    stage.addEventListener('DOMNodeRemoved', () => {
+    portrait.addEventListener('DOMNodeRemoved', () => {
       disposed = true;
-      window.clearTimeout(blinkTimer);
-      window.clearTimeout(blinkEndTimer);
+      window.clearTimeout(nextBlink);
+      window.clearTimeout(blinkEnd);
     }, { once: true });
   });
 }
 
-initInteractivePortraits();
-
+initBlinkPortraits();
