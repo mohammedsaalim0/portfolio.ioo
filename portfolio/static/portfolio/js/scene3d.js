@@ -285,7 +285,9 @@ function initScrollScatterTitle() {
   let frame = 0;
   const updateScatter = () => {
     frame = 0;
-    const raw = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * .58)));
+    const scatterStart = 90;
+    const scatterEnd = Math.max(scatterStart + 1, window.innerHeight * .58);
+    const raw = Math.min(1, Math.max(0, (window.scrollY - scatterStart) / (scatterEnd - scatterStart)));
     const progress = raw * raw * (3 - 2 * raw);
     const midpoint = (letters.length - 1) / 2;
     letters.forEach(({ letter, index }) => {
