@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;1,500;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=21" />
+  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=22" />
 </head>
 <body class="booting" data-layout="grid" data-theme="light">
   <!-- Two-second portfolio startup transition -->
@@ -114,7 +114,14 @@
               Software engineer who builds Django, IoT &amp; real-time web that feel
               <span class="pill-alive">alive.</span>
             </p>
+          </div>
 
+          <figure class="hero-portrait" data-blink-portrait aria-label="Portrait of Mohammed Saalim">
+            <img src="{% static 'portfolio/img/salim-cutout.png' %}" alt="Mohammed Saalim" class="hero-portrait-image" draggable="false" />
+            <img src="{% static 'portfolio/img/salim-blink-eyes.png' %}" alt="" aria-hidden="true" class="hero-portrait-blink-frame" draggable="false" />
+          </figure>
+
+          <div class="hero-details">
             <!-- Rolling Mathematical Script Stack + CSE ENGINEER -->
             <div class="math-script-box" aria-label="Core stack in Mathematical Script: Python, C++, Django, OS, CN, DBMS, SQL">
               <div class="math-script-marquee">
@@ -154,13 +161,6 @@
 
             <div class="scroll-cue">Scroll to explore · 01 About → 06 Contact ↓</div>
           </div>
-          <figure class="hero-portrait" data-blink-portrait aria-label="Portrait of Mohammed Saalim">
-            <img src="{% static 'portfolio/img/salim-cutout.png' %}" alt="Mohammed Saalim" class="hero-portrait-image" draggable="false" />
-            <img src="{% static 'portfolio/img/salim-blink-eyes.png' %}" alt="" aria-hidden="true" class="hero-portrait-blink-frame" draggable="false" />
-          </figure>
-
-
-
         </div>
       </div>
     </section>
