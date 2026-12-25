@@ -422,7 +422,8 @@ body[data-theme="dark"] .btn-ink {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: min(88vh, 820px);
+  height: auto;
+  min-height: 0;
   width: 100%;
   aspect-ratio: 771 / 1024;
   margin: -44px 0 0;
@@ -474,7 +475,7 @@ body[data-theme="dark"] .hero-portrait::before {
   inset: 14% 8% 28% 12%;
   overflow: hidden;
   color: #f5f0e7;
-  font: 600 clamp(0.48rem, 0.65vw, 0.68rem)/1.65 var(--font-mono);
+  font: 600 clamp(0.56rem, 0.78vw, 0.74rem)/1.65 var(--font-mono);
   text-shadow: 0 1px 2px rgba(0, 0, 0, .75);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -1628,7 +1629,6 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
     margin: 16px auto 26px;
   }
   .hero-portrait {
-    height: min(48vh, 390px);
     margin: 0;
   }
 }
