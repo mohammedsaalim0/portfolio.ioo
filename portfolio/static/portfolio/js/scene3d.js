@@ -1,7 +1,5 @@
 /* ==========================================================================
-   PAPER CRAFT LAYERED 3D ROTATING PHOTO PORTRAIT
-   - Uses actual portrait photograph + extracted real eyes + natural blinking
-   - Multi-plane CSS 3D preserve-3d depth + drag-to-rotate + cursor eye-tracking
+   NATURAL BLINK TIMING FOR THE STATIC HERO PORTRAIT
    ========================================================================== */
 
 /* ==========================================================================
@@ -53,7 +51,7 @@ function initBlinkPortraits() {
       if (disposed || portrait.classList.contains('is-blinking')) return;
       portrait.classList.add('is-blinking');
       window.clearTimeout(blinkEnd);
-      blinkEnd = window.setTimeout(() => portrait.classList.remove('is-blinking'), 125);
+      blinkEnd = window.setTimeout(() => portrait.classList.remove('is-blinking'), 155);
       scheduleBlink();
     };
 

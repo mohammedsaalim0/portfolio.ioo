@@ -432,15 +432,26 @@ body[data-theme="dark"] .btn-ink {
   top: 29.2%;
   width: 8%;
   height: 2.5%;
-  border-radius: 55% 55% 48% 48%;
+  border-radius: 24% 24% 48% 48%;
   opacity: 0;
   transform: translateY(2px) scaleY(.12);
   transform-origin: center;
-  background: linear-gradient(180deg, #a86c5c 0%, #c78f7b 32%, #bd826f 76%, #855348 100%);
-  box-shadow: inset 0 -2px 2px rgba(74, 42, 34, .48), 0 0 1px rgba(74, 42, 34, .55);
+  background-image: url("../img/salim-cutout.png");
+  background-size: 1250% 4000%;
+  background-repeat: no-repeat;
 }
-.portrait-blink-left { left: 39.8%; }
-.portrait-blink-right { left: 52.8%; }
+.portrait-blink::after {
+  content: "";
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 56%;
+  height: 1px;
+  border-radius: 50%;
+  background: rgba(64, 42, 36, .72);
+}
+.portrait-blink-left { left: 39.8%; background-position: 43.3% 34.3%; }
+.portrait-blink-right { left: 52.8%; background-position: 57.4% 34.3%; }
 .hero-portrait.is-blinking .portrait-blink {
   opacity: 1;
   transform: translateY(0) scaleY(1);
