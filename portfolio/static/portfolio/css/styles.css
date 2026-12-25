@@ -472,7 +472,7 @@ body[data-theme="dark"] .hero-portrait::before {
 .hero-code-stage {
   position: absolute;
   z-index: 1;
-  inset: 14% 8% 28% 12%;
+  inset: 4% 5% 4%;
   overflow: hidden;
   color: #f5f0e7;
   font: 600 clamp(0.56rem, 0.78vw, 0.74rem)/1.65 var(--font-mono);
@@ -481,10 +481,15 @@ body[data-theme="dark"] .hero-portrait::before {
   overflow-wrap: anywhere;
 }
 .hero-code-stage pre { margin: 0; font: inherit; }
+.hero-code-line.is-comment { color: #ff9a38; }
+.hero-code-line.is-python { color: #9be0c7; }
+.hero-code-line.is-sql { color: #ffd072; }
 body[data-theme="dark"] .hero-code-stage {
   color: #171719;
   text-shadow: none;
 }
+body[data-theme="dark"] .hero-code-line.is-python { color: #3170bc; }
+body[data-theme="dark"] .hero-code-line.is-sql { color: #ce5b05; }
 .hero-code-run {
   position: absolute;
   z-index: 4;
@@ -532,23 +537,13 @@ body[data-theme="dark"] .hero-code-stage {
   position: absolute;
   z-index: 3;
   inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   clip-path: inset(0 0 42% 0);
   overflow: hidden;
   pointer-events: none;
 }
-.hero-code-drop {
-  position: absolute;
-  top: 5%;
-  color: #f4efe6;
-  font: 700 clamp(.52rem, .75vw, .78rem)/1.3 var(--font-mono);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
-  opacity: 0;
-  animation: codeDrop var(--drop-time, 1.2s) linear var(--drop-delay, 0s) forwards;
-}
-.hero-code-drop:nth-child(3n) { color: #ff7a12; }
-.hero-code-drop:nth-child(3n + 1) { color: #111; text-shadow: 0 1px 2px rgba(255,255,255,.45); }
-body[data-theme="dark"] .hero-code-drop:nth-child(3n + 1) { color: #111; }
-body[data-theme="dark"] .hero-code-drop:nth-child(3n + 2) { color: #faf8f2; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
 .hero-portrait-caption {
   position: relative;
   width: max-content;
@@ -583,12 +578,6 @@ body[data-theme="dark"] .hero-code-drop:nth-child(3n + 2) { color: #faf8f2; text
 }
 .hero-portrait-column.is-sequence-complete .hero-portrait-caption::after {
   animation: captionShine 2.4s ease-in-out infinite;
-}
-@keyframes codeDrop {
-  0% { opacity: 0; transform: translateY(-10px); }
-  12% { opacity: .86; }
-  78% { opacity: .8; }
-  100% { opacity: 0; transform: translateY(var(--drop-distance, 240px)); }
 }
 @keyframes captionShine {
   0%, 24% { background-position: 120% 0; }
@@ -1421,7 +1410,6 @@ body[data-theme="dark"] .panel-box { background: #14161c; }
 @media (prefers-reduced-motion: reduce) {
   .hero-portrait-blink-frame { transition: none; }
   .hero-code-pointer, .hero-code-run, .hero-portrait-caption { transition: none; animation: none !important; }
-  .hero-code-drop { animation: none !important; }
   .hero-portrait-caption::after { animation: none !important; }
 }
 .email-marquee {

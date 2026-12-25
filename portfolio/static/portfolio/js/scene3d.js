@@ -76,13 +76,30 @@ initBlinkPortraits();
    ============================================================================ */
 function initPortraitCodeSequences() {
   const lines = [
-    '// JavaScript + Python + SQL',
-    'const stack = ["JS", "Python"];',
-    'const query = "SELECT * FROM builds";',
+    '// JavaScript : index.js',
+    'const stack = ["JS", "Python", "SQL"];',
     'async function runBuild() {',
-    '  await ship("saalim.xyz");',
+    '  await publish("saalim.xyz");',
     '}',
-    '# engineering student: READY'
+    '// Runtime',
+    'const result = await fetch("/projects");',
+    'if (result.ok) console.log("ready");',
+    '// Python : app.py',
+    'def engineer(name):',
+    '  return {"name": name, "ready": True}',
+    'for task in build_tasks:',
+    '  print(task.status)',
+    '# Django app is online',
+    '-- SQL : projects.sql',
+    'SELECT name, status FROM projects;',
+    'WHERE status = "shipped";',
+    'SELECT COUNT(*) FROM deployments;',
+    '-- records synced successfully',
+    '// JavaScript',
+    'document.title = "Saalim";',
+    '// Python',
+    'portfolio.run()',
+    '-- BUILD COMPLETE'
   ];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -102,21 +119,98 @@ function initPortraitCodeSequences() {
     let stopped = false;
     column.addEventListener('DOMNodeRemoved', () => { stopped = true; }, { once: true });
 
-    const makeRain = () => {
-      const tokens = ['JS', 'PY', 'SQL', '0101', '{}', '</>', 'RUN', 'SHIP', '&&', '1010'];
-      const drops = document.createDocumentFragment();
-      for (let i = 0; i < 34; i += 1) {
-        const drop = document.createElement('span');
-        drop.className = 'hero-code-drop';
-        drop.textContent = tokens[Math.floor(Math.random() * tokens.length)];
-        drop.style.left = `${Math.random() * 92 + 3}%`;
-        drop.style.setProperty('--drop-time', `${0.72 + Math.random() * 0.72}s`);
-        drop.style.setProperty('--drop-delay', `${Math.random() * 0.42}s`);
-        drop.style.setProperty('--drop-distance', `${145 + Math.random() * 185}px`);
-        drops.appendChild(drop);
-      }
-      rain.replaceChildren(drops);
-    };
+    const runPhysicsRain = () => new Promise((resolve) => {
+      const rect = column.querySelector('.hero-portrait').getBoundingClientRect();
+      const width = rect.width;
+      const height = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      rain.width = Math.round(width * dpr);
+      rain.height = Math.round(height * dpr);
+      const ctx = rain.getContext('2d');
+      if (!ctx || !width || !height) { resolve(); return; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const darkTheme = document.body.dataset.theme === 'dark';
+      const palettes = darkTheme
+        ? [
+            { text: '#181818', card: 'rgba(255,255,255,.88)' },
+            { text: '#fffaf0', card: 'rgba(18,18,19,.84)' },
+            { text: '#171717', card: 'rgba(250,125,11,.92)' }
+          ]
+        : [
+            { text: '#fffaf0', card: 'rgba(18,18,19,.86)' },
+            { text: '#181818', card: 'rgba(255,255,255,.88)' },
+            { text: '#171717', card: 'rgba(250,125,11,.92)' }
+          ];
+      const tokens = ['JS', 'PY', 'SQL', '01', '{}', '</>', 'RUN', '&&', '1010'];
+      const drops = Array.from({ length: 38 }, (_, index) => ({
+        label: tokens[Math.floor(Math.random() * tokens.length)],
+        x: width * (.055 + Math.random() * .89),
+        y: -24 - Math.random() * height * .2,
+        vx: (Math.random() - .5) * 1.2,
+        vy: .7 + Math.random() * 1.6,
+        angle: (Math.random() - .5) * .28,
+        spin: (Math.random() - .5) * .025,
+        bounce: 0,
+        passedHead: false,
+        palette: palettes[index % palettes.length]
+      }));
+      const headSurface = (x) => {
+        const radiusX = width * .235;
+        const distance = (x - width * .5) / radiusX;
+        if (Math.abs(distance) >= 1) return null;
+        return height * .11 + height * .2 * (1 - Math.sqrt(1 - distance * distance));
+      };
+      const started = performance.now();
+      const duration = 2100;
+
+      const drawFrame = (now) => {
+        ctx.clearRect(0, 0, width, height);
+        for (const drop of drops) {
+          const previousY = drop.y;
+          drop.vy = Math.min(7.5, drop.vy + .22);
+          drop.vx *= .997;
+          drop.x += drop.vx;
+          drop.y += drop.vy;
+          drop.angle += drop.spin;
+
+          const surface = headSurface(drop.x);
+          if (!drop.passedHead && drop.vy > 0 && surface !== null && previousY < surface - 9 && drop.y >= surface - 9) {
+            drop.y = surface - 9;
+            if (drop.bounce === 0) {
+              drop.vy = -drop.vy * .3;
+              drop.vx += (drop.x < width * .5 ? -1 : 1) * (.35 + Math.random() * .5);
+              drop.spin *= -1;
+              drop.bounce = 1;
+            } else {
+              drop.vy = Math.max(1.6, drop.vy * .28);
+              drop.passedHead = true;
+            }
+          }
+          if (drop.x < 2 || drop.x > width - 2) drop.vx *= -1;
+
+          ctx.save();
+          ctx.translate(drop.x, drop.y);
+          ctx.rotate(drop.angle);
+          ctx.font = '700 11px JetBrains Mono, monospace';
+          const textWidth = ctx.measureText(drop.label).width;
+          const boxWidth = textWidth + 10;
+          const boxHeight = 18;
+          ctx.fillStyle = drop.palette.card;
+          ctx.beginPath();
+          ctx.roundRect(-boxWidth / 2, -boxHeight / 2, boxWidth, boxHeight, 4);
+          ctx.fill();
+          ctx.fillStyle = drop.palette.text;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(drop.label, 0, .5);
+          ctx.restore();
+        }
+        if (now - started < duration) window.requestAnimationFrame(drawFrame);
+        else { ctx.clearRect(0, 0, width, height); resolve(); }
+      };
+      window.requestAnimationFrame(drawFrame);
+    });
 
     const play = async () => {
       while (!stopped && column.isConnected) {
@@ -126,20 +220,26 @@ function initPortraitCodeSequences() {
         }
 
         column.classList.remove('is-code-ready', 'is-code-running', 'is-sequence-complete');
-        rain.replaceChildren();
+        rain.getContext('2d')?.clearRect(0, 0, rain.width, rain.height);
         run.hidden = true;
         run.classList.remove('is-pressed');
         run.textContent = 'RUN';
-        output.textContent = '';
+        output.replaceChildren();
 
         for (const line of lines) {
+          const lineElement = document.createElement('span');
+          lineElement.className = 'hero-code-line';
+          if (line.startsWith('//') || line.startsWith('--')) lineElement.classList.add('is-comment');
+          if (line.startsWith('def ') || line.startsWith('  return')) lineElement.classList.add('is-python');
+          if (line.startsWith('SELECT ') || line.startsWith('WHERE ')) lineElement.classList.add('is-sql');
+          output.appendChild(lineElement);
           for (const char of line) {
             if (stopped) return;
-            output.textContent += char;
-            await wait(19);
+            lineElement.textContent += char;
+            await wait(8);
           }
-          output.textContent += '\n';
-          await wait(95);
+          output.appendChild(document.createTextNode('\n'));
+          await wait(38);
         }
 
         run.hidden = false;
@@ -151,9 +251,7 @@ function initPortraitCodeSequences() {
         await wait(420);
         run.classList.remove('is-pressed');
         run.textContent = 'DONE';
-        makeRain();
-        await wait(1500);
-        rain.replaceChildren();
+        await runPhysicsRain();
         column.classList.remove('is-code-ready', 'is-code-running');
         column.classList.add('is-sequence-complete');
         await wait(4300);
