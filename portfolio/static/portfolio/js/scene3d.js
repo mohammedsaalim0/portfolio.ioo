@@ -262,18 +262,22 @@ function initScrollScatterTitle() {
   const name = title.textContent.trim();
   const letters = [];
   title.replaceChildren();
-  [...name].forEach((character, index) => {
-    if (character === ' ') {
-      title.appendChild(document.createTextNode(' '));
-      return;
-    }
-    const letter = document.createElement('span');
-    letter.className = 'hero-title-letter';
-    letter.setAttribute('aria-hidden', 'true');
-    letter.textContent = character;
-    letter.dataset.letterIndex = String(index);
-    title.appendChild(letter);
-    letters.push({ letter, index });
+  let letterIndex = 0;
+  name.split(' ').forEach((word, wordIndex) => {
+    const wordElement = document.createElement('span');
+    wordElement.className = 'hero-title-word';
+    wordElement.setAttribute('aria-hidden', 'true');
+    [...word].forEach((character) => {
+      const letter = document.createElement('span');
+      letter.className = 'hero-title-letter';
+      letter.textContent = character;
+      letter.dataset.letterIndex = String(letterIndex);
+      wordElement.appendChild(letter);
+      letters.push({ letter, index: letterIndex });
+      letterIndex += 1;
+    });
+    title.appendChild(wordElement);
+    if (wordIndex < name.split(' ').length - 1) title.appendChild(document.createTextNode(' '));
   });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

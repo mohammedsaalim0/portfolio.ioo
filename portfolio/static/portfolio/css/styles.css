@@ -643,6 +643,10 @@ body[data-theme="dark"] .hero-code-line.is-sql { color: #ce5b05; }
   text-transform: uppercase;
   margin: 0 0 14px;
 }
+.hero-title-word {
+  display: inline-block;
+  white-space: nowrap;
+}
 .hero-title-letter {
   display: inline-block;
   will-change: transform, opacity;
